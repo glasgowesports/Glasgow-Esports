@@ -1,0 +1,2751 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08060e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glasgow Esports">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<title>Glasgow Esports | Official Website</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #08060e;
+    --panel: #110d1b;
+    --panel2: #191126;
+    --purple: #8b35ff;
+    --purple2: #bd83ff;
+    --text: #ffffff;
+    --muted: #aaa2b8;
+    --border: rgba(173, 104, 255, .25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(139, 53, 255, 0.25);
+}
+
+html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(111, 35, 190, .19), transparent 35%),
+        radial-gradient(ellipse at 85% 45%, rgba(92, 28, 170, .15), transparent 38%),
+        linear-gradient(135deg, #08060e, #10091a 50%, #08060e);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .16;
+    background-image:
+        linear-gradient(115deg, transparent 47%, rgba(156, 83, 255, .15) 48%, transparent 49%),
+        linear-gradient(65deg, transparent 47%, rgba(156, 83, 255, .10) 48%, transparent 49%);
+    background-size: 350px 350px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+}
+
+.container {
+    width: min(1150px, 92%);
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+header {
+    flex-shrink: 0;
+    background: rgba(8, 6, 14, .96);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 20;
+}
+
+.header-inner {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: inherit;
+    text-align: left;
+}
+
+.brand img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.brand-text strong {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.brand-text span {
+    color: var(--purple2);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.back-btn {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    background: rgba(139, 53, 255, .2);
+    border: 1px solid var(--purple);
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.back-btn.visible {
+    display: inline-flex;
+}
+
+.back-btn:hover {
+    background: var(--purple);
+}
+
+/* MAIN VIEWPORT */
+
+main {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.tab-section {
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 22px 0;
+}
+
+.tab-section.active {
+    display: block;
+}
+
+/* ANA EKRAN & ALT ALTA MENÜ */
+
+.home-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 4px 0 12px;
+}
+
+.hero-logo {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    object-position: center;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 0 22px rgba(139,53,255,.4));
+}
+
+.hero-label {
+    color: var(--purple2);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.home-layout h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: 900;
+    margin: 4px 0;
+    line-height: 1.1;
+}
+
+.home-layout h1 span {
+    color: var(--purple2);
+}
+
+.home-subtitle {
+    color: #c5bdce;
+    font-size: 14.5px;
+    margin-bottom: 12px;
+}
+
+.vertical-menu {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6.5px;
+}
+
+.menu-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: linear-gradient(120deg, rgba(25, 17, 39, .96), rgba(14, 10, 22, .96));
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.menu-btn span {
+    pointer-events: none;
+}
+
+.menu-btn span.arrow {
+    color: var(--purple2);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+}
+
+.menu-btn:hover,
+.menu-btn:active {
+    border-color: var(--purple);
+    background: rgba(139, 53, 255, .22);
+}
+
+.menu-btn.highlight {
+    border-color: var(--purple);
+    background: linear-gradient(120deg, rgba(139, 53, 255, .3), rgba(25, 17, 39, .96));
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading span {
+    color: var(--purple2);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.section-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(22px, 3.5vw, 30px);
+    margin-top: 4px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 6px;
+    font-size: 16px;
+}
+
+.purple-line {
+    width: 60px;
+    height: 3px;
+    background: var(--purple);
+    margin-top: 10px;
+}
+
+/* ALT SEKMELER */
+
+.sub-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.sub-tab-btn {
+    padding: 9px 18px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.sub-tab-btn.active {
+    background: rgba(139, 53, 255, .25);
+    border-color: var(--purple);
+    color: #ffffff;
+}
+
+.sub-panel {
+    display: none;
+}
+
+.sub-panel.active {
+    display: block;
+}
+
+/* ANA EKRANA EKLE REHBER KARTLARI */
+
+.install-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 10px;
+}
+
+.install-step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    background: rgba(10, 7, 16, 0.8);
+    border: 1px solid rgba(173, 104, 255, 0.18);
+}
+
+.step-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(139, 53, 255, 0.25);
+    border: 1px solid var(--purple);
+    color: var(--purple2);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.step-content strong {
+    display: block;
+    color: var(--text);
+    font-size: 15.5px;
+    margin-bottom: 2px;
+}
+
+.step-content span {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.45;
+    display: block;
+}
+
+.app-coming-banner {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(139, 53, 255, .2), rgba(18, 12, 29, .96));
+    border: 1px solid var(--purple);
+}
+
+.app-coming-banner .coming-tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(139, 53, 255, .28);
+    border: 1px solid var(--purple2);
+    color: var(--purple2);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.app-coming-banner h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.app-coming-banner p {
+    color: #d6cde3;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid var(--purple);
+}
+
+.btn-primary {
+    background: var(--purple);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #a45cff;
+}
+
+.btn-secondary {
+    background: rgba(139, 53, 255, .18);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: rgba(139, 53, 255, .32);
+}
+
+.btn-sm {
+    margin-top: 14px;
+    padding: 9px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+/* CARDS & TOURNAMENTS */
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: linear-gradient(145deg, rgba(25,17,39,.96), rgba(13,10,20,.96));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.tournament-block + .tournament-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(173, 104, 255, .28);
+}
+
+.tournament-subhead {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.tournament-details {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(173, 104, 255, .16);
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+.tournament-details strong {
+    color: var(--text);
+}
+
+.option-choice-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(139, 53, 255, .22);
+    border: 1px solid rgba(173, 104, 255, .45);
+    color: var(--purple2);
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 2px;
+}
+
+.badge-eliminated {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: rgba(180, 35, 70, .18);
+    border: 1px solid rgba(214, 75, 112, .5);
+    color: #ff9ab5;
+}
+
+.badge-advanced {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: rgba(45, 175, 110, .18);
+    border: 1px solid rgba(64, 210, 140, .5);
+    color: #7ef2ba;
+}
+
+.badge-upcoming {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: rgba(139, 53, 255, .2);
+    border: 1px solid var(--purple);
+    color: var(--purple2);
+}
+
+.tournament-note-box {
+    margin-top: 18px;
+    padding: 15px 18px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(139, 53, 255, .16), rgba(18, 12, 29, .95));
+    border: 1px solid var(--purple);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.tournament-note-box strong {
+    color: var(--purple2);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ROSTER */
+
+.roster-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    align-items: start;
+}
+
+.player-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: linear-gradient(120deg, #191126, #0e0b15);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+}
+
+.player-card:hover {
+    border-color: var(--purple);
+    background: linear-gradient(120deg, #211633, #120d1c);
+}
+
+.player-avatar {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(139,53,255,.15);
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+.player-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    margin: 0 auto;
+}
+
+.player-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.player-info h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.player-info span {
+    display: block;
+    color: var(--purple2);
+    margin-top: 3px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.player-open-hint {
+    color: var(--purple2);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+/* OYUNCU DETAY SAYFA PENCERESİ (TAM EKRAN DEĞİL) */
+
+.player-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(4, 3, 8, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.player-modal-backdrop.open {
+    display: flex;
+}
+
+.player-modal-sheet {
+    position: relative;
+    width: min(500px, 94vw);
+    max-height: 82dvh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(155deg, #1a1229, #0e0a16);
+    border: 1px solid var(--purple);
+    border-radius: 18px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), 0 0 28px rgba(139, 53, 255, 0.22);
+    overflow: hidden;
+}
+
+.player-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 18px;
+    border-bottom: 1px solid rgba(173, 104, 255, 0.22);
+    background: rgba(12, 8, 20, 0.85);
+}
+
+.player-modal-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.player-modal-photo {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: rgba(139, 53, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-modal-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    margin: 0 auto;
+}
+
+.player-modal-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.player-modal-title h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.player-modal-title span {
+    display: block;
+    color: var(--purple2);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.modal-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid rgba(173, 104, 255, 0.35);
+    background: rgba(139, 53, 255, 0.16);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+}
+
+.modal-close-btn:hover {
+    background: var(--purple);
+}
+
+.player-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 18px 74px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(10, 7, 16, 0.78);
+    border: 1px solid rgba(173, 104, 255, 0.16);
+    font-size: 14.5px;
+}
+
+.detail-row-label {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.detail-row-value {
+    color: var(--text);
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.detail-row-value.muted-future {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* SAYFANIN EN ALT ORTASINDAKİ KOPYALA BUTONU */
+
+.sheet-bottom-bar {
+    position: sticky;
+    bottom: 0;
+    padding: 11px 18px 14px;
+    background: linear-gradient(to top, rgba(11, 8, 18, 0.98) 70%, rgba(11, 8, 18, 0));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.sheet-copy-main-btn {
+    pointer-events: auto;
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: 1px solid var(--purple2);
+    background: linear-gradient(135deg, #8b35ff, #6a1fd6);
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(139, 53, 255, 0.45);
+}
+
+.sheet-copy-main-btn:hover {
+    background: linear-gradient(135deg, #9d4dff, #7a2be8);
+}
+
+/* KOPYALAMA / TAKIM SAHİBİ SEÇİM PENCERESİ */
+
+.copy-chooser-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(3, 2, 6, 0.78);
+}
+
+.copy-chooser-backdrop.open {
+    display: flex;
+}
+
+.copy-chooser-card {
+    width: min(400px, 92vw);
+    max-height: 85dvh;
+    overflow-y: auto;
+    background: #150e22;
+    border: 1px solid var(--purple);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+}
+
+.copy-chooser-card h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.copy-chooser-card p {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.45;
+    margin-bottom: 14px;
+}
+
+.copy-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.copy-option-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(25, 17, 39, 0.95);
+    color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.copy-option-btn:hover {
+    border-color: var(--purple);
+    background: rgba(139, 53, 255, 0.25);
+}
+
+.copy-option-title {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.copy-option-code {
+    color: var(--purple2);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.owner-contact-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(173, 104, 255, 0.22);
+}
+
+.owner-contact-note {
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin-bottom: 9px;
+}
+
+.owner-contact-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--purple2);
+    background: linear-gradient(135deg, rgba(139, 53, 255, 0.34), rgba(45, 17, 88, 0.92));
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13.5px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.owner-contact-btn:hover {
+    background: linear-gradient(135deg, rgba(157, 77, 255, 0.48), rgba(65, 25, 122, 0.95));
+}
+
+.owner-contact-badge {
+    color: var(--purple2);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    flex-shrink: 0;
+}
+
+.copy-chooser-cancel {
+    margin-top: 10px;
+    width: 100%;
+    padding: 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(173, 104, 255, 0.25);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.copy-chooser-cancel:hover {
+    color: #ffffff;
+    border-color: rgba(173, 104, 255, 0.5);
+}
+
+/* KOPYALANDI BİLDİRİMİ */
+
+.toast-banner {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 95;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(24, 15, 40, 0.96);
+    border: 1px solid var(--purple2);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
+    display: none;
+}
+
+.toast-banner.visible {
+    display: block;
+}
+
+/* INFO CARDS */
+
+.info-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.info-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--purple);
+}
+
+.card-tag {
+    display: inline-block;
+    color: var(--purple2);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+/* SPONSOR */
+
+.sponsor-box {
+    padding: 24px 20px;
+    border: 1px dashed rgba(173,104,255,.45);
+    border-radius: 15px;
+    background: rgba(20,14,31,.7);
+    margin-bottom: 18px;
+}
+
+.sponsor-box h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.sponsor-box p {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.contact-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.contact-item span {
+    color: var(--purple2);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.contact-item p {
+    margin-top: 6px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: var(--purple2);
+}
+
+.contact-muted {
+    color: var(--muted);
+}
+
+/* FORM & READY MESSAGE */
+
+.application-form {
+    max-width: 720px;
+    background: rgba(19,14,29,.92);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #e8dff3;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background: #0b0811;
+    border: 1px solid rgba(173,104,255,.25);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: white;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--purple);
+}
+
+.form-group select option {
+    background: #110d1b;
+}
+
+.form-group textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+
+.ready-message-box {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #0b0811;
+    border: 1px solid rgba(173, 104, 255, .3);
+}
+
+.ready-message-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--purple2);
+    margin-bottom: 6px;
+}
+
+.ready-message-textarea {
+    width: 100%;
+    min-height: 155px;
+    background: rgba(17, 13, 27, 0.9);
+    border: 1px solid rgba(173, 104, 255, .2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #f3ecff;
+    font-size: 13.5px;
+    line-height: 1.45;
+    resize: vertical;
+}
+
+.form-note {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0;
+    line-height: 1.4;
+}
+
+.form-notice {
+    padding: 12px;
+    border-radius: 9px;
+    margin: 12px 0;
+    line-height: 1.4;
+    background: rgba(139,53,255,.13);
+    border: 1px solid var(--purple);
+    color: white;
+    font-size: 14px;
+}
+
+.form-notice.error {
+    background: rgba(180,35,70,.13);
+    border-color: #d64b70;
+}
+
+.form-notice.success {
+    background: rgba(35,150,90,.13);
+    border-color: #35a875;
+}
+
+/* FOOTER */
+
+footer {
+    flex-shrink: 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    background: rgba(5,4,9,.92);
+    text-align: center;
+    position: relative;
+    z-index: 20;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+    .hero-logo {
+        width: 64px;
+        height: 64px;
+    }
+
+    .menu-btn {
+        padding: 9.5px 15px;
+        font-size: 12px;
+    }
+
+    .cards-grid,
+    .roster-grid,
+    .contact-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-wrapper">
+
+    <header>
+        <div class="container header-inner">
+            <button type="button" class="brand" onclick="openTab('home')">
+                <img src="logo.png" alt="Glasgow Esports Logo" onerror="this.style.display='none'">
+                <div class="brand-text">
+                    <strong>GLASGOW ESPORTS</strong>
+                    <span>OFFICIAL WEBSITE</span>
+                </div>
+            </button>
+
+            <button type="button" class="back-btn" id="backBtn" onclick="openTab('home')">
+                ← ANA MENÜ
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ANA SAYFA & ALT ALTA MENÜ SEKMELERİ -->
+        <section class="tab-section active" id="home">
+            <div class="container">
+                <div class="home-layout">
+
+                    <img src="logo.png" alt="Glasgow Esports" class="hero-logo" onerror="this.style.display='none'">
+
+                    <div class="hero-label">PUBG MOBILE ESPORTS</div>
+                    <h1>GLASGOW <span>ESPORTS</span></h1>
+                    <p class="home-subtitle">Disiplin, mücadele ve takım ruhuyla hedeflerimize ilerliyoruz.</p>
+
+                    <nav class="vertical-menu" aria-label="Ana Menü">
+                        <button type="button" class="menu-btn" onclick="openTab('about')">
+                            <span>HAKKIMIZDA</span>
+                            <span class="arrow">→</span>
+                        </button>
+                        <button type="button" class="menu-btn" onclick="openTab('team')">
+                            <span>TAKIM</span>
+                            <span class="arrow">→</span>
+                        </button>
+                        <button type="button" class="menu-btn" onclick="openTab('tournaments')">
+                            <span>TURNUVALAR</span>
+                            <span class="arrow">→</span>
+                        </button>
+                        <button type="button" class="menu-btn" onclick="openTab('news')">
+                            <span>HABERLER</span>
+                            <span class="arrow">→</span>
+                        </button>
+                        <button type="button" class="menu-btn" onclick="openTab('sponsors')">
+                            <span>SPONSORLUK</span>
+                            <span class="arrow">→</span>
+                        </button>
+                        <button type="button" class="menu-btn" onclick="openTab('contact')">
+                            <span>İLETİŞİM</span>
+                            <span class="arrow">→</span>
+                        </button>
+                        <button type="button" class="menu-btn" onclick="openTab('install')">
+                            <span>ANA EKRANA EKLE</span>
+                            <span class="arrow">→</span>
+                        </button>
+                        <button type="button" class="menu-btn highlight" onclick="setApplyMode('player', ''); openTab('apply');">
+                            <span>BAŞVURU</span>
+                            <span class="arrow">→</span>
+                        </button>
+                    </nav>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- HAKKIMIZDA -->
+        <section class="tab-section" id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <span>WHO WE ARE</span>
+                    <h2>HAKKIMIZDA</h2>
+                    <div class="purple-line"></div>
+                    <p>Glasgow Esports'un hedefleri ve takım anlayışı.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>GLASGOW ESPORTS</h3>
+                        <p>Glasgow Esports, PUBG Mobile alanında rekabet etmeyi, gelişmeyi ve başarı elde etmeyi hedefleyen bir espor takımıdır.</p>
+                    </div>
+                    <div class="card">
+                        <h3>HEDEFLERİMİZ</h3>
+                        <p>Takım uyumunu geliştirmek, turnuvalarda mücadele etmek ve Glasgow Esports adını daha geniş kitlelere duyurmak.</p>
+                    </div>
+                    <div class="card">
+                        <h3>TAKIM ANLAYIŞIMIZ</h3>
+                        <p>Disiplin, iletişim, saygı ve düzenli çalışma anlayışını ön planda tutuyoruz.</p>
+                    </div>
+                    <div class="card">
+                        <h3>REKABET</h3>
+                        <p>Hedefimiz yalnızca katılmak değil, her mücadelede kendimizi geliştirerek daha ileriye gitmek.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAKIM (KADRO / TEKNİK EKİP) -->
+        <section class="tab-section" id="team">
+            <div class="container">
+                <div class="section-heading">
+                    <span>OUR TEAM</span>
+                    <h2>TAKIM</h2>
+                    <div class="purple-line"></div>
+                    <p>Kadro ve teknik ekip bilgileri.</p>
+                </div>
+
+                <div class="sub-tabs" role="tablist" aria-label="Takım Bölümleri">
+                    <button type="button" class="sub-tab-btn active" id="tabBtnRoster" onclick="switchSubTab('panel-roster', this)">Kadro</button>
+                    <button type="button" class="sub-tab-btn" id="tabBtnStaff" onclick="switchSubTab('panel-staff', this)">Teknik Ekip</button>
+                </div>
+
+                <!-- KADRO -->
+                <div class="sub-panel active" id="panel-roster">
+                    <div class="roster-grid">
+
+                        <button type="button" class="player-card" onclick="openPlayerModal('shawles')">
+                            <div class="player-avatar">
+                                <img src="shawles.png" alt="ShawlesMVP" onerror="this.style.display='none'">
+                            </div>
+                            <div class="player-info">
+                                <h3>ShawlesMVP</h3>
+                                <span>IGL</span>
+                            </div>
+                            <div class="player-open-hint">Detay ›</div>
+                        </button>
+
+                        <button type="button" class="player-card" onclick="openPlayerModal('brezka')">
+                            <div class="player-avatar">
+                                <img src="brezka.png" alt="REGBrezka77" onerror="this.style.display='none'">
+                            </div>
+                            <div class="player-info">
+                                <h3>REGBrezka77</h3>
+                                <span>Entry Fragger</span>
+                            </div>
+                            <div class="player-open-hint">Detay ›</div>
+                        </button>
+
+                        <button type="button" class="player-card" onclick="openPlayerModal('sloira')">
+                            <div class="player-avatar">
+                                <img src="sloira.png" alt="SLOIRA" onerror="this.style.display='none'">
+                            </div>
+                            <div class="player-info">
+                                <h3>SLOIRA</h3>
+                                <span>Fragger</span>
+                            </div>
+                            <div class="player-open-hint">Detay ›</div>
+                        </button>
+
+                        <button type="button" class="player-card" onclick="openPlayerModal('xinguxy')">
+                            <div class="player-avatar">
+                                <img src="yusuf.png" alt="Xinguxy" onerror="this.style.display='none'">
+                            </div>
+                            <div class="player-info">
+                                <h3>Xinguxy</h3>
+                                <span>Support</span>
+                            </div>
+                            <div class="player-open-hint">Detay ›</div>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- TEKNİK EKİP -->
+                <div class="sub-panel" id="panel-staff">
+                    <div class="cards-grid">
+                        <div class="card info-card">
+                            <span class="card-tag">TECHNICAL STAFF</span>
+                            <h3>Teknik Ekip</h3>
+                            <p>Koçluk, maç analizi ve takım yönetimi kadrosu bu bölümde yer alacaktır.</p>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="setApplyMode('staff', 'Koç'); openTab('apply');">
+                                Başvur
+                            </button>
+                        </div>
+                        <div class="card info-card">
+                            <span class="card-tag">OPERATIONS</span>
+                            <h3>Takım Operasyonları</h3>
+                            <p>Antrenman planlaması, turnuva kayıtları ve organizasyon süreçleri yürütülmektedir.</p>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="setApplyMode('staff', 'Takım Operasyonları'); openTab('apply');">
+                                Başvur
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TURNUVALAR -->
+        <section class="tab-section" id="tournaments">
+            <div class="container">
+                <div class="section-heading">
+                    <span>TOURNAMENTS & SCHEDULE</span>
+                    <h2>TURNUVALAR</h2>
+                    <div class="purple-line"></div>
+                    <p>Katılacağımız ve katıldığımız turnuvaların programı ve sonuçları.</p>
+                </div>
+
+                <div class="sub-tabs" role="tablist" aria-label="Turnuva Bölümleri">
+                    <button type="button" class="sub-tab-btn active" id="tabBtnUpcoming" onclick="switchTournamentTab('panel-upcoming', this)">Katılacağımız Turnuvalar</button>
+                    <button type="button" class="sub-tab-btn" id="tabBtnPast" onclick="switchTournamentTab('panel-past', this)">Katıldığımız Turnuvalar</button>
+                </div>
+
+                <!-- İLK SEKME: KATILACAĞIMIZ TURNUVALAR -->
+                <div class="sub-panel active" id="panel-upcoming">
+                    <div class="cards-grid">
+
+                        <div class="card info-card">
+                            <span class="card-tag">OCAK 1 CUMA</span>
+                            <h3>PMWR 1. GÜN &amp; DAILY SCRIM</h3>
+                            <div class="tournament-details">
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">PMWR 1. Gün</div>
+                                    <div><strong>Turnuva Saatleri:</strong> 17 / 18 / 19</div>
+                                </div>
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Daily Scrim</div>
+                                    <div><strong>Turnuva Saatleri:</strong> 21 / 00</div>
+                                </div>
+                            </div>
+                            <span class="badge-upcoming">KATILACAĞIMIZ TURNUVALAR</span>
+                        </div>
+
+                        <div class="card info-card">
+                            <span class="card-tag">OCAK 2 CUMARTESİ</span>
+                            <h3>PMWR 2. GÜN · EVENT · DAILY</h3>
+                            <div class="tournament-details">
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">PMWR 2. Gün</div>
+                                    <div><strong>Turnuva Saatleri:</strong> 17 / 18 / 19</div>
+                                </div>
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Event</div>
+                                    <div><strong>Turnuva Saati:</strong> 21</div>
+                                </div>
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Daily</div>
+                                    <div><strong>Turnuva Saati:</strong> 00</div>
+                                </div>
+                            </div>
+                            <span class="badge-upcoming">KATILACAĞIMIZ TURNUVALAR</span>
+                        </div>
+
+                        <div class="card info-card">
+                            <span class="card-tag">OCAK 3 PAZAR</span>
+                            <h3>PMWR 3. GÜN · DAILY</h3>
+                            <div class="tournament-details">
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">PMWR 3. Gün</div>
+                                    <div><strong>Turnuva Saatleri:</strong> 17 / 18 / 19</div>
+                                </div>
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Daily</div>
+                                    <div><strong>Turnuva Saati:</strong> 21</div>
+                                </div>
+                            </div>
+                            <span class="badge-upcoming">KATILACAĞIMIZ TURNUVALAR</span>
+                        </div>
+
+                        <div class="card info-card">
+                            <span class="card-tag">OCAK 4 PAZARTESİ</span>
+                            <h3>READY4</h3>
+                            <div class="tournament-details">
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Çeyrek Final</div>
+                                    <div><strong>Turnuva Saati:</strong> 19</div>
+                                    <div><strong>Yükselme Koşulu:</strong> İlk 8 → Yarı Final</div>
+                                </div>
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Yarı Final</div>
+                                    <div><strong>Turnuva Saati:</strong> 20:30</div>
+                                    <div><strong>Yükselme Koşulu:</strong> İlk 4</div>
+                                </div>
+                            </div>
+                            <span class="badge-upcoming">KATILACAĞIMIZ TURNUVALAR</span>
+                        </div>
+
+                        <div class="card info-card">
+                            <span class="card-tag">OCAK 5 SALI</span>
+                            <h3>DAILY SCRIM · S2G SPONSOR · READY4</h3>
+                            <div class="tournament-details">
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Daily Scrim</div>
+                                    <div><strong>Turnuva Saati:</strong> 18</div>
+                                </div>
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">S2G SPONSOR Turnuvası &amp; Ready4 Final</div>
+                                    <div><strong>Seçenek:</strong> <span class="option-choice-tag">SEÇENEKLİ (&amp;)</span></div>
+                                    <div><strong>S2G SPONSOR Turnuvası:</strong> Saat 21 (Gruplar Belirlenmedi)</div>
+                                    <div><strong>Ready4 Final (Finale Çıkarsak):</strong> Saat 19:00 · İlk 6 Ödül</div>
+                                </div>
+                            </div>
+                            <span class="badge-upcoming">KATILACAĞIMIZ TURNUVALAR</span>
+                        </div>
+
+                        <div class="card info-card">
+                            <span class="card-tag">OCAK 6 ÇARŞAMBA</span>
+                            <h3>DAILY SCRIM · EVENT</h3>
+                            <div class="tournament-details">
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Daily Scrim</div>
+                                    <div><strong>Turnuva Saatleri:</strong> 18 / 00</div>
+                                </div>
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Event</div>
+                                    <div><strong>Turnuva Saati:</strong> 21</div>
+                                    <div><strong>Ödül / Koşul:</strong> İlk 2 Ödül</div>
+                                </div>
+                            </div>
+                            <span class="badge-upcoming">KATILACAĞIMIZ TURNUVALAR</span>
+                        </div>
+
+                        <div class="card info-card">
+                            <span class="card-tag">OCAK 7 PERŞEMBE</span>
+                            <h3>DAILY SCRIM</h3>
+                            <div class="tournament-details">
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Daily Scrim</div>
+                                    <div><strong>Turnuva Saatleri:</strong> 18 / 21</div>
+                                </div>
+                            </div>
+                            <span class="badge-upcoming">KATILACAĞIMIZ TURNUVALAR</span>
+                        </div>
+
+                        <div class="card info-card">
+                            <span class="card-tag">OCAK 8 CUMA</span>
+                            <h3>READY4 BÜYÜK FİNAL · DAILY SCRIM · EVENT</h3>
+                            <div class="tournament-details">
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Ready4 Büyük Final &amp; Daily Scrim</div>
+                                    <div><strong>Seçenek:</strong> <span class="option-choice-tag">SEÇENEKLİ (&amp;)</span></div>
+                                    <div><strong>Ready4 Büyük Final (Finale Çıkarsak):</strong> Saat 19:00 · İlk 4 Ödül</div>
+                                    <div><strong>Daily Scrim Turnuva Saatleri:</strong> 18 / 21 / 00</div>
+                                </div>
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Daily</div>
+                                    <div><strong>Turnuva Saatleri:</strong> 18 / 00</div>
+                                </div>
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Event</div>
+                                    <div><strong>Turnuva Saati:</strong> 21</div>
+                                    <div><strong>Ödül / Koşul:</strong> İlk 2 Ödül</div>
+                                </div>
+                            </div>
+                            <span class="badge-upcoming">KATILACAĞIMIZ TURNUVALAR</span>
+                        </div>
+
+                    </div>
+
+                    <div class="tournament-note-box">
+                        <strong>NOT:</strong> STCxSTA 6 Bin TL'lik Lig (Gruplar Falan 01/01/2027'de Belli Olucak)
+                    </div>
+                </div>
+
+                <!-- İKİNCİ SEKME: KATILDIĞIMIZ TURNUVALAR -->
+                <div class="sub-panel" id="panel-past">
+                    <div class="cards-grid">
+                        <div class="card info-card">
+                            <span class="card-tag">READY4</span>
+                            <h3>2. AÇIK ELEME</h3>
+
+                            <div class="tournament-details">
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Çeyrek Final - 29 Aralık 19:00</div>
+                                    <div><strong>Format:</strong> 2 Maç - İlk 8</div>
+                                    <div><strong>1. Maç:</strong> 5 kill · 3.lük · Toplam 10 puan</div>
+                                    <div><strong>2. Maç:</strong> 6 Kill · 5.lik · Toplam 9</div>
+                                    <div><strong>PP:</strong> 8 Puan · <strong>KP:</strong> 11 Puan · <strong>TP:</strong> 19 Puan</div>
+                                    <div><strong>Sıralama:</strong> 2</div>
+                                    <span class="badge-advanced">İLERLENDİ → YARI FİNAL</span>
+                                </div>
+
+                                <div class="tournament-block">
+                                    <div class="tournament-subhead">Yarı Final - 29 Aralık 20:45</div>
+                                    <div><strong>Format:</strong> 3 Maç - İlk 4</div>
+                                    <div><strong>1. Maç:</strong> 3 kill · 11.lik · Toplam 3 puan</div>
+                                    <div><strong>2. Maç:</strong> 6 Kill · 6.lik · Toplam 8</div>
+                                    <div><strong>3. Maç:</strong> 3 Kill · 9.luk · Toplam: 3 Puan</div>
+                                    <div><strong>PP:</strong> 2 Puan · <strong>KP:</strong> 12 Puan · <strong>TP:</strong> 14 Puan</div>
+                                    <div><strong>Sıralama:</strong> 6</div>
+                                    <span class="badge-eliminated">ELENİLDİ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HABERLER -->
+        <section class="tab-section" id="news">
+            <div class="container">
+                <div class="section-heading">
+                    <span>LATEST UPDATES</span>
+                    <h2>HABERLER</h2>
+                    <div class="purple-line"></div>
+                    <p>Takımımızdan son gelişmeler.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card info-card">
+                        <span class="card-tag">ROSTER TRANSFER</span>
+                        <h3>Hoş Geldin Xinguxy!</h3>
+                        <p>Yeni Support oyuncumuz Yusuf "Xinguxy" Glasgow Esports PUBG Mobile ana kadrosuna dahil oldu. Yeni sezonda kendisine başarılar diliyoruz.</p>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="goToTeamRoster()">
+                            Gör
+                        </button>
+                    </div>
+                    <div class="card info-card">
+                        <span class="card-tag">ROSTER UPDATE</span>
+                        <h3>Teşekkürler RazyBEST</h3>
+                        <p>Oyuncumuz Miraç "RazyBEST" ile yapılan görüşmeler sonucunda karşılıklı anlaşarak yollarımızı ayırmış bulunuyoruz. Emekleri için teşekkür eder, kariyerinde başarılar dileriz.</p>
+                    </div>
+                    <div class="card info-card">
+                        <span class="card-tag">TEAM UPDATE</span>
+                        <h3>Glasgow Esports</h3>
+                        <p>Takımımızın yeni dönem çalışmaları ve gelişmeleri yakında burada paylaşılacaktır.</p>
+                    </div>
+                    <div class="card info-card">
+                        <span class="card-tag">ANNOUNCEMENT</span>
+                        <h3>Oyuncu Alımları</h3>
+                        <p>Takımımıza katılmak isteyen oyuncular başvuru bölümünden bizimle iletişime geçebilir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPONSORLUK -->
+        <section class="tab-section" id="sponsors">
+            <div class="container">
+                <div class="section-heading">
+                    <span>PARTNERSHIP</span>
+                    <h2>SPONSORLUK</h2>
+                    <div class="purple-line"></div>
+                    <p>Glasgow Esports iş ortaklığı ve sponsorluk başvuru formu.</p>
+                </div>
+
+                <div class="sponsor-box">
+                    <h3>GLASGOW ESPORTS × YOUR BRAND</h3>
+                    <p>Alanları doldurduğunda mesajın otomatik hazırlanır; tek tıkla WhatsApp'a yönlendirilir.</p>
+                </div>
+
+                <form class="application-form" id="sponsorForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="spBrand">Marka / Kurum Adı</label>
+                            <input id="spBrand" name="brand" type="text" maxlength="60" placeholder="Marka veya kurum adı" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="spContactName">Yetkili Ad Soyad</label>
+                            <input id="spContactName" name="contactName" type="text" maxlength="60" placeholder="Adın ve soyadın" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="spPhone">İletişim Numarası</label>
+                            <input id="spPhone" name="phone" type="text" maxlength="30" placeholder="Örn: 05xx xxx xx xx" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="spType">Sponsorluk Türü</label>
+                            <select id="spType" name="sponsorType" required>
+                                <option value="">Sponsorluk türü seç</option>
+                                <option>Forma / İsim Sponsorluğu</option>
+                                <option>Turnuva / Etkinlik Sponsorluğu</option>
+                                <option>İçerik / Sosyal Medya İş Birliği</option>
+                                <option>Diğer</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="spDetails">Teklif ve Detaylar</label>
+                            <textarea id="spDetails" name="details" placeholder="Sponsorluk teklifin ve beklentilerin..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="ready-message-box">
+                        <span class="ready-message-label">HAZIR WHATSAPP METNİ</span>
+                        <textarea id="sponsorReadyText" class="ready-message-textarea" readonly></textarea>
+                    </div>
+
+                    <div class="form-notice" id="sponsorNotice" role="alert" aria-live="polite" hidden></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">WHATSAPP'A GÖNDER</button>
+                        <button type="button" class="btn btn-secondary" id="copySponsorReadyBtn">METNİ KOPYALA</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- İLETİŞİM -->
+        <section class="tab-section" id="contact">
+            <div class="container">
+                <div class="section-heading">
+                    <span>GET IN TOUCH</span>
+                    <h2>İLETİŞİM</h2>
+                    <div class="purple-line"></div>
+                    <p>Glasgow Esports ile iletişime geçin.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <span>E-POSTA</span>
+                        <p>
+                            <a href="mailto:glasgowesports.gg@gmail.com">
+                                glasgowesports.gg@gmail.com
+                            </a>
+                        </p>
+                    </div>
+                    <div class="contact-item">
+                        <span>INSTAGRAM</span>
+                        <p>
+                            <a href="https://www.instagram.com/glasgowesports" target="_blank" rel="noopener">
+                                @glasgowesports ↗
+                            </a>
+                        </p>
+                    </div>
+                    <div class="contact-item">
+                        <span>YOUTUBE</span>
+                        <p>
+                            <a href="https://www.youtube.com/@glasgowesportss" target="_blank" rel="noopener">
+                                @glasgowesportss ↗
+                            </a>
+                        </p>
+                    </div>
+                    <div class="contact-item">
+                        <span>TIKTOK</span>
+                        <p>
+                            <a href="https://www.tiktok.com/@glasgowesports" target="_blank" rel="noopener">
+                                @glasgowesports ↗
+                            </a>
+                        </p>
+                    </div>
+                    <div class="contact-item">
+                        <span>DISCORD</span>
+                        <p class="contact-muted">Yakın zamanda</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANA EKRANA EKLE (IPHONE / ANDROID) -->
+        <section class="tab-section" id="install">
+            <div class="container">
+                <div class="section-heading">
+                    <span>MOBILE ACCESS</span>
+                    <h2>ANA EKRANA EKLE</h2>
+                    <div class="purple-line"></div>
+                    <p>Glasgow Esports'a tek dokunuşla erişmek için telefonunun ana ekranına kısayol ekle.</p>
+                </div>
+
+                <div class="sub-tabs" role="tablist" aria-label="Cihaz Seçimi">
+                    <button type="button" class="sub-tab-btn active" id="tabBtnIphone" onclick="switchInstallTab('panel-iphone', this)">iPhone</button>
+                    <button type="button" class="sub-tab-btn" id="tabBtnAndroid" onclick="switchInstallTab('panel-android', this)">Android</button>
+                </div>
+
+                <!-- IPHONE SEKME -->
+                <div class="sub-panel active" id="panel-iphone">
+                    <div class="card info-card">
+                        <span class="card-tag">IOS · SAFARI</span>
+                        <h3>iPhone Ana Ekrana Ekleme Adımları</h3>
+                        <p>Siteyi Safari tarayıcısı üzerinden açtıktan sonra aşağıdaki adımları uygula:</p>
+
+                        <div class="install-steps">
+                            <div class="install-step-item">
+                                <div class="step-badge">1</div>
+                                <div class="step-content">
+                                    <strong>Safari ile Siteyi Aç</strong>
+                                    <span>Glasgow Esports web sitesini iPhone'unda Safari tarayıcısında aç.</span>
+                                </div>
+                            </div>
+
+                            <div class="install-step-item">
+                                <div class="step-badge">2</div>
+                                <div class="step-content">
+                                    <strong>Paylaş Simgesine Dokun</strong>
+                                    <span>Ekranın alt kısmındaki ortada yer alan Paylaş (yukarı ok çıkan kare) butonuna bas.</span>
+                                </div>
+                            </div>
+
+                            <div class="install-step-item">
+                                <div class="step-badge">3</div>
+                                <div class="step-content">
+                                    <strong>"Ana Ekrana Ekle" Seçeneğini Bul</strong>
+                                    <span>Açılan menüyü biraz aşağı kaydır ve "Ana Ekrana Ekle" seçeneğine dokun.</span>
+                                </div>
+                            </div>
+
+                            <div class="install-step-item">
+                                <div class="step-badge">4</div>
+                                <div class="step-content">
+                                    <strong>Sağ Üstten "Ekle" ile Onayla</strong>
+                                    <span>Kısayol adını kontrol edip sağ üst köşedeki "Ekle" butonuna bastığında Glasgow Esports ana ekranına eklenecektir.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANDROID SEKME -->
+                <div class="sub-panel" id="panel-android">
+                    <div class="card info-card">
+                        <span class="card-tag">ANDROID · CHROME</span>
+                        <h3>Android Ana Ekrana Ekleme Adımları</h3>
+                        <p>Siteyi Google Chrome tarayıcısı üzerinden açtıktan sonra aşağıdaki adımları uygula:</p>
+
+                        <div class="install-steps">
+                            <div class="install-step-item">
+                                <div class="step-badge">1</div>
+                                <div class="step-content">
+                                    <strong>Chrome ile Siteyi Aç</strong>
+                                    <span>Glasgow Esports web sitesini Android cihazında Google Chrome tarayıcısında aç.</span>
+                                </div>
+                            </div>
+
+                            <div class="install-step-item">
+                                <div class="step-badge">2</div>
+                                <div class="step-content">
+                                    <strong>Sağ Üstteki Menüye (⋮) Dokun</strong>
+                                    <span>Tarayıcının sağ üst köşesinde yer alan üç nokta simgesine bas.</span>
+                                </div>
+                            </div>
+
+                            <div class="install-step-item">
+                                <div class="step-badge">3</div>
+                                <div class="step-content">
+                                    <strong>"Ana Ekrana Ekle" Seçeneğine Bas</strong>
+                                    <span>Açılan menüden "Ana ekrana ekle" veya "Uygulamayı yükle" seçeneğine dokun.</span>
+                                </div>
+                            </div>
+
+                            <div class="install-step-item">
+                                <div class="step-badge">4</div>
+                                <div class="step-content">
+                                    <strong>"Ekle" ile Tamamla</strong>
+                                    <span>Onay penceresinde "Ekle" veya "Yükle" butonuna bastığında kısayol telefonunun ana ekranına eklenecektir.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="app-coming-banner">
+                    <span class="coming-tag">MOBILE APP · COMING SOON</span>
+                    <h4>GLASGOW ESPORTS MOBİL UYGULAMASI YAKINDA!</h4>
+                    <p>Glasgow Esports, ilerleyen zamanda hem App Store (iOS) hem de Google Play (Android) için resmi mobil uygulama olarak yayınlanacaktır. Uygulama çıkana kadar siteyi ana ekranına ekleyerek uygulama gibi kullanabilirsin.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAŞVURU (OYUNCU BAŞVURUSU / TEKNİK EKİP BAŞVURUSU) -->
+        <section class="tab-section" id="apply">
+            <div class="container">
+                <div class="section-heading">
+                    <span>JOIN OUR TEAM</span>
+                    <h2>BAŞVURU</h2>
+                    <div class="purple-line"></div>
+                    <p id="applySectionDesc">Glasgow Esports kadrosuna katılmak için başvuru türünü seç ve formu doldur.</p>
+                </div>
+
+                <div class="sub-tabs" role="tablist" aria-label="Başvuru Türleri">
+                    <button type="button" class="sub-tab-btn active" id="btnApplyPlayer" onclick="setApplyMode('player', '')">Oyuncu Başvurusu</button>
+                    <button type="button" class="sub-tab-btn" id="btnApplyStaff" onclick="setApplyMode('staff', '')">Teknik Ekip başvurusu</button>
+                </div>
+
+                <form class="application-form" id="applicationForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="appName" id="labelName">PUBG Mobile Nick</label>
+                            <input id="appName" name="nickname" type="text" maxlength="40" placeholder="Oyun içi adın" required>
+                        </div>
+
+                        <div class="form-group" id="groupId">
+                            <label for="appId">PUBG Mobile ID</label>
+                            <input id="appId" name="gameid" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="Oyuncu ID" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appAge">Yaş</label>
+                            <input id="appAge" name="age" type="number" min="13" max="99" placeholder="Yaşın" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appRole" id="labelRole">Rol</label>
+                            <select id="appRole" name="role" required></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appAvailability">Müsaitlik</label>
+                            <select id="appAvailability" name="availability" required>
+                                <option value="">Müsaitlik seç</option>
+                                <option>Her gün</option>
+                                <option>Hafta içi</option>
+                                <option>Hafta sonu</option>
+                                <option>Belirli günler</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appExperience">Tecrübe</label>
+                            <input id="appExperience" name="experience" type="text" placeholder="Örn: 1 yıl" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="appEvents">Turnuva ve etkinlik katılımı</label>
+                            <select id="appEvents" name="events" required>
+                                <option value="">Seçim yap</option>
+                                <option>Evet, katılmak istiyorum</option>
+                                <option>Duruma göre</option>
+                                <option>Hayır</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="appExtra">Ek bilgi (isteğe bağlı)</label>
+                            <textarea id="appExtra" name="extra" placeholder="Kendin hakkında eklemek istediklerin..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="ready-message-box">
+                        <span class="ready-message-label">HAZIR WHATSAPP METNİ</span>
+                        <textarea id="applyReadyText" class="ready-message-textarea" readonly></textarea>
+                    </div>
+
+                    <div class="form-notice" id="applicationNotice" role="alert" aria-live="polite" hidden></div>
+
+                    <p class="form-note" id="applyFormNote">
+                        Başvurun gönderilmeden önce mevcut takım oyuncularının Nick ve ID bilgileriyle karşılaştırılır. Eşleşme bulunursa başvuru gönderilmez.
+                    </p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">WHATSAPP'A GÖNDER</button>
+                        <button type="button" class="btn btn-secondary" id="copyApplyReadyBtn">METNİ KOPYALA</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2027 GLASGOW ESPORTS — A NEW ERA BEGINS.</p>
+        </div>
+    </footer>
+
+</div>
+    <!-- OYUNCU DETAY SAYFA PENCERESİ -->
+<div class="player-modal-backdrop" id="playerModalBackdrop" aria-hidden="true">
+    <div class="player-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalPlayerNick">
+        <div class="player-modal-header">
+            <div class="player-modal-header-left">
+                <div class="player-modal-photo">
+                    <img id="modalPlayerImg" src="" alt="" onerror="this.style.display='none'">
+                </div>
+                <div class="player-modal-title">
+                    <h3 id="modalPlayerNick"></h3>
+                    <span id="modalPlayerRole"></span>
+                </div>
+            </div>
+            <button type="button" class="modal-close-btn" id="closePlayerModalBtn" aria-label="Kapat">✕</button>
+        </div>
+
+        <div class="player-modal-body" id="playerModalBody"></div>
+
+        <div class="sheet-bottom-bar">
+            <button type="button" class="sheet-copy-main-btn" id="sheetCopyBtn">KOPYALA</button>
+        </div>
+    </div>
+</div>
+
+<!-- NEYİ KOPYALAMAK İSTİYOR / TAKIM SAHİBİ İLETİŞİM PENCERESİ -->
+<div class="copy-chooser-backdrop" id="copyChooserBackdrop" aria-hidden="true">
+    <div class="copy-chooser-card" role="dialog" aria-modal="true" aria-labelledby="copyChooserTitle">
+        <h4 id="copyChooserTitle">Neyi kopyalamak istiyorsun?</h4>
+        <p id="copyChooserDesc">Kopyalanabilir bir bilgi seç.</p>
+        <div class="copy-options-list" id="copyOptionsList"></div>
+        <div class="owner-contact-box" id="ownerContactBox">
+            <p class="owner-contact-note">Hassasiyet, Kontrol veya ID kodları 1–3 günlük geçerli olabildiğinden güncel kod talep etmek için takım sahibiyle iletişime geçebilirsin.</p>
+            <button type="button" class="owner-contact-btn" id="contactTeamOwnerBtn">
+                <span>Takım Sahibiyle İletişime Geç</span>
+                <span class="owner-contact-badge">KOD İSTE →</span>
+            </button>
+        </div>
+        <button type="button" class="copy-chooser-cancel" id="closeCopyChooserBtn">İptal</button>
+    </div>
+</div>
+
+<!-- KOPYALANDI BİLDİRİMİ -->
+<div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+<script>
+/* BURAYA KENDİ WHATSAPP NUMARANI ÜLKE KODUYLA YAZ (Örn: "905551234567") */
+var WHATSAPP_NUMBER = "905457267061";
+
+var playersData = {
+    shawles: {
+        nick: "ShawlesMVP",
+        name: "Emir",
+        age: "16",
+        role: "IGL",
+        id: "51377654345",
+        task: "Rotasyonları belirlemek",
+        period: "2027",
+        sensitivityCode: "1-7706-7822-4022-6678-017",
+        controlCode: "1-7660-0011-9785-9800-318",
+        photo: "shawles.png"
+    },
+    brezka: {
+        nick: "REGBrezka77",
+        name: "Doruk",
+        age: "16",
+        id: "5761429699",
+        role: "Entry Fragger",
+        task: "İlk knock alan",
+        period: "2027",
+        sensitivityCode: "İlerleyen Zamanda",
+        controlCode: "İlerleyen Zamanda",
+        photo: "brezka.png"
+    },
+    sloira: {
+        nick: "SLOIRA",
+        name: "Enes",
+        age: "16",
+        id: "52120082760",
+        role: "Fragger",
+        task: "Entry ile Kill alan",
+        period: "2027",
+        sensitivityCode: "İlerleyen Zamanda",
+        controlCode: "İlerleyen Zamanda",
+        photo: "sloira.png"
+    },
+    xinguxy: {
+        nick: "Xinguxy",
+        name: "Yusuf",
+        age: "15",
+        id: "510054845",
+        role: "Support",
+        task: "Geriden Destek / Sıhhiye",
+        period: "2027",
+        sensitivityCode: "İlerleyen Zamanda",
+        controlCode: "İlerleyen Zamanda",
+        photo: "yusuf.png"
+    }
+};
+
+var activePlayerKey = null;
+var toastTimer = null;
+var currentApplyMode = "player";
+
+function openTab(tabId) {
+    var sections = document.querySelectorAll(".tab-section");
+    var backBtn = document.getElementById("backBtn");
+
+    for (var i = 0; i < sections.length; i++) {
+        var sec = sections[i];
+        var isTarget = sec.id === tabId;
+        if (isTarget) {
+            sec.classList.add("active");
+            sec.style.display = "block";
+            sec.scrollTop = 0;
+        } else {
+            sec.classList.remove("active");
+            sec.style.display = "none";
+        }
+    }
+
+    if (backBtn) {
+        if (tabId === "home") {
+            backBtn.classList.remove("visible");
+            backBtn.style.display = "none";
+        } else {
+            backBtn.classList.add("visible");
+            backBtn.style.display = "inline-flex";
+        }
+    }
+}
+
+function goToTeamRoster() {
+    openTab("team");
+    var rosterBtn = document.getElementById("tabBtnRoster");
+    if (rosterBtn) {
+        switchSubTab("panel-roster", rosterBtn);
+    }
+}
+
+function switchSubTab(panelId, clickedBtn) {
+    var subTabBtns = document.querySelectorAll("#team .sub-tab-btn");
+    for (var b = 0; b < subTabBtns.length; b++) {
+        if (subTabBtns[b] === clickedBtn) {
+            subTabBtns[b].classList.add("active");
+        } else {
+            subTabBtns[b].classList.remove("active");
+        }
+    }
+
+    var panels = document.querySelectorAll("#team .sub-panel");
+    for (var p = 0; p < panels.length; p++) {
+        if (panels[p].id === panelId) {
+            panels[p].classList.add("active");
+        } else {
+            panels[p].classList.remove("active");
+        }
+    }
+}
+
+function switchTournamentTab(panelId, clickedBtn) {
+    var subTabBtns = document.querySelectorAll("#tournaments .sub-tab-btn");
+    for (var b = 0; b < subTabBtns.length; b++) {
+        if (subTabBtns[b] === clickedBtn) {
+            subTabBtns[b].classList.add("active");
+        } else {
+            subTabBtns[b].classList.remove("active");
+        }
+    }
+
+    var panels = document.querySelectorAll("#tournaments .sub-panel");
+    for (var p = 0; p < panels.length; p++) {
+        if (panels[p].id === panelId) {
+            panels[p].classList.add("active");
+        } else {
+            panels[p].classList.remove("active");
+        }
+    }
+}
+
+function switchInstallTab(panelId, clickedBtn) {
+    var subTabBtns = document.querySelectorAll("#install .sub-tab-btn");
+    for (var b = 0; b < subTabBtns.length; b++) {
+        if (subTabBtns[b] === clickedBtn) {
+            subTabBtns[b].classList.add("active");
+        } else {
+            subTabBtns[b].classList.remove("active");
+        }
+    }
+
+    var panels = document.querySelectorAll("#install .sub-panel");
+    for (var p = 0; p < panels.length; p++) {
+        if (panels[p].id === panelId) {
+            panels[p].classList.add("active");
+        } else {
+            panels[p].classList.remove("active");
+        }
+    }
+}
+
+function showToast(text) {
+    var toast = document.getElementById("toastBanner");
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add("visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+        toast.classList.remove("visible");
+    }, 1800);
+}
+
+function fallbackCopy(text, callback) {
+    var tempInput = document.createElement("input");
+    tempInput.value = text;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    try {
+        document.execCommand("copy");
+        callback();
+    } catch (err) {}
+    document.body.removeChild(tempInput);
+}
+
+function copyToClipboard(text, onDone) {
+    function finish() {
+        if (typeof onDone === "function") onDone();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish).catch(function () {
+            fallbackCopy(text, finish);
+        });
+    } else {
+        fallbackCopy(text, finish);
+    }
+}
+
+function isCopyableCode(val) {
+    if (!val) return false;
+    var trimmed = String(val).trim();
+    if (trimmed === "" || trimmed === "-") return false;
+    if (trimmed === "İlerleyen Zamanda" || trimmed === "ilerleyen zamanda" || trimmed === "İLERLEYEN ZAMANDA") {
+        return false;
+    }
+    return true;
+}
+
+function addDetailRow(container, label, value, isFuture) {
+    var row = document.createElement("div");
+    row.className = "detail-row";
+
+    var lbl = document.createElement("span");
+    lbl.className = "detail-row-label";
+    lbl.textContent = label;
+
+    var val = document.createElement("span");
+    val.className = "detail-row-value" + (isFuture ? " muted-future" : "");
+    val.textContent = value;
+
+    row.appendChild(lbl);
+    row.appendChild(val);
+    container.appendChild(row);
+}
+
+function openPlayerModal(key) {
+    var p = playersData[key];
+    var backdrop = document.getElementById("playerModalBackdrop");
+    var body = document.getElementById("playerModalBody");
+    var nickEl = document.getElementById("modalPlayerNick");
+    var roleEl = document.getElementById("modalPlayerRole");
+    var imgEl = document.getElementById("modalPlayerImg");
+
+    if (!p || !backdrop || !body) return;
+    activePlayerKey = key;
+
+    nickEl.textContent = p.nick;
+    roleEl.textContent = p.role;
+
+    if (imgEl) {
+        imgEl.style.display = "block";
+        imgEl.src = p.photo;
+        imgEl.alt = p.nick;
+    }
+
+    body.innerHTML = "";
+    addDetailRow(body, "İsim", p.name, false);
+    addDetailRow(body, "Yaş", p.age, false);
+    addDetailRow(body, "Rol", p.role, false);
+    addDetailRow(body, "ID", p.id, !isCopyableCode(p.id));
+    addDetailRow(body, "Görev", p.task, false);
+    addDetailRow(body, "Dönem", p.period, false);
+    addDetailRow(body, "Hassasiyet Kodu", p.sensitivityCode, !isCopyableCode(p.sensitivityCode));
+    addDetailRow(body, "Kontrol Kodu", p.controlCode, !isCopyableCode(p.controlCode));
+
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+}
+
+function closePlayerModal() {
+    var backdrop = document.getElementById("playerModalBackdrop");
+    if (!backdrop) return;
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+}
+
+function closeCopyChooser() {
+    var backdrop = document.getElementById("copyChooserBackdrop");
+    if (!backdrop) return;
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+}
+
+function buildWhatsAppUrl(message) {
+    var cleanNumber = String(WHATSAPP_NUMBER || "").replace(/\D/g, "");
+    if (cleanNumber.length >= 10) {
+        return "https://wa.me/" + cleanNumber + "?text=" + encodeURIComponent(message);
+    }
+    return "https://wa.me/?text=" + encodeURIComponent(message);
+}
+
+function contactTeamOwnerForPlayerCodes(player) {
+    if (!player) return;
+    var msg = [
+        "GLASGOW ESPORTS - GÜNCEL KOD TALEBİ",
+        "",
+        "Oyuncu: " + player.nick + " (" + player.name + ")",
+        "Rol: " + player.role,
+        "Mevcut ID: " + player.id,
+        "",
+        "Kodlar 1-3 günlük olabildiği için güncel ID, Hassasiyet Kodu ve Kontrol Kodu bilgilerini paylaşabilir misiniz?"
+    ].join("\n");
+
+    copyToClipboard(msg, function () {
+        closeCopyChooser();
+        showToast("Kod talep mesajı hazırlandı");
+        window.open(buildWhatsAppUrl(msg), "_blank");
+    });
+}
+
+function openCopyChooser() {
+    var p = activePlayerKey ? playersData[activePlayerKey] : null;
+    var backdrop = document.getElementById("copyChooserBackdrop");
+    var listEl = document.getElementById("copyOptionsList");
+    var descEl = document.getElementById("copyChooserDesc");
+    var ownerBtn = document.getElementById("contactTeamOwnerBtn");
+
+    if (!p || !backdrop || !listEl) return;
+
+    var choices = [];
+    if (isCopyableCode(p.id)) {
+        choices.push({ label: "ID", value: String(p.id).trim() });
+    }
+    if (isCopyableCode(p.sensitivityCode)) {
+        choices.push({ label: "Hassasiyet Kodu", value: String(p.sensitivityCode).trim() });
+    }
+    if (isCopyableCode(p.controlCode)) {
+        choices.push({ label: "Kontrol Kodu", value: String(p.controlCode).trim() });
+    }
+
+    listEl.innerHTML = "";
+
+    if (choices.length === 0) {
+        descEl.textContent = "Şu an kopyalanabilir aktif kod bulunmuyor. Güncel kod istemek için takım sahibiyle iletişime geçebilirsin.";
+    } else {
+        descEl.textContent = p.nick + " için kopyalamak istediğini seç veya yeni kod talep et:";
+        for (var i = 0; i < choices.length; i++) {
+            (function (item) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "copy-option-btn";
+
+                var titleSpan = document.createElement("span");
+                titleSpan.className = "copy-option-title";
+                titleSpan.textContent = item.label;
+
+                var codeSpan = document.createElement("span");
+                codeSpan.className = "copy-option-code";
+                codeSpan.textContent = item.value;
+
+                btn.appendChild(titleSpan);
+                btn.appendChild(codeSpan);
+
+                btn.onclick = function () {
+                    copyToClipboard(item.value, function () {
+                        closeCopyChooser();
+                        showToast(item.label + " kopyalandı");
+                    });
+                };
+
+                listEl.appendChild(btn);
+            })(choices[i]);
+        }
+    }
+
+    if (ownerBtn) {
+        ownerBtn.onclick = function () {
+            contactTeamOwnerForPlayerCodes(p);
+        };
+    }
+
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+}
+
+function buildReadyApplicationMessage() {
+    var appNameInput = document.getElementById("appName");
+    var appIdInput = document.getElementById("appId");
+    var appAgeInput = document.getElementById("appAge");
+    var appRoleSelect = document.getElementById("appRole");
+    var appAvailabilityInput = document.getElementById("appAvailability");
+    var appExperienceInput = document.getElementById("appExperience");
+    var appEventsInput = document.getElementById("appEvents");
+    var appExtraInput = document.getElementById("appExtra");
+
+    var lines = [
+        currentApplyMode === "staff"
+            ? "GLASGOW ESPORTS - TEKNİK EKİP BAŞVURUSU"
+            : "GLASGOW ESPORTS - OYUNCU BAŞVURUSU",
+        "",
+        (currentApplyMode === "staff" ? "Ad Soyad / Nick: " : "PUBG Nick: ") +
+            ((appNameInput && appNameInput.value.trim()) || "Belirtilmedi")
+    ];
+
+    if (currentApplyMode === "player") {
+        lines.push("PUBG ID: " + ((appIdInput && appIdInput.value.trim()) || "Belirtilmedi"));
+    }
+
+    lines.push(
+        "Yaş: " + ((appAgeInput && appAgeInput.value.trim()) || "Belirtilmedi"),
+        (currentApplyMode === "staff" ? "Görev: " : "Rol: ") +
+            ((appRoleSelect && appRoleSelect.value) || "Belirtilmedi"),
+        "Müsaitlik: " + ((appAvailabilityInput && appAvailabilityInput.value) || "Belirtilmedi"),
+        "Tecrübe: " + ((appExperienceInput && appExperienceInput.value.trim()) || "Belirtilmedi"),
+        "Turnuva Katılımı: " + ((appEventsInput && appEventsInput.value) || "Belirtilmedi"),
+        "Ek Bilgi: " + ((appExtraInput && appExtraInput.value.trim()) || "Belirtilmedi")
+    );
+
+    return lines.join("\n");
+}
+
+function updateReadyApplicationText() {
+    var applyReadyText = document.getElementById("applyReadyText");
+    if (applyReadyText) {
+        applyReadyText.value = buildReadyApplicationMessage();
+    }
+}
+
+function populateRoleOptions(mode, selectedRole) {
+    var appRoleSelect = document.getElementById("appRole");
+    if (!appRoleSelect) return;
+
+    var playerRoles = ["IGL", "Fragger", "Support", "Entry Fragger", "Flex"];
+    var staffRoles = ["Koç", "Analist", "Menajer", "Takım Operasyonları"];
+    var list = mode === "staff" ? staffRoles : playerRoles;
+
+    appRoleSelect.innerHTML = "";
+
+    var placeholderOpt = document.createElement("option");
+    placeholderOpt.value = "";
+    placeholderOpt.textContent = mode === "staff" ? "Pozisyon seç" : "Rol seç";
+    appRoleSelect.appendChild(placeholderOpt);
+
+    for (var i = 0; i < list.length; i++) {
+        var opt = document.createElement("option");
+        opt.value = list[i];
+        opt.textContent = list[i];
+        if (selectedRole && selectedRole === list[i]) {
+            opt.selected = true;
+        }
+        appRoleSelect.appendChild(opt);
+    }
+    updateReadyApplicationText();
+}
+
+function setApplyMode(mode, preselectedRole) {
+    currentApplyMode = mode === "staff" ? "staff" : "player";
+
+    var btnApplyPlayer = document.getElementById("btnApplyPlayer");
+    var btnApplyStaff = document.getElementById("btnApplyStaff");
+    var labelName = document.getElementById("labelName");
+    var appNameInput = document.getElementById("appName");
+    var groupId = document.getElementById("groupId");
+    var appIdInput = document.getElementById("appId");
+    var labelRole = document.getElementById("labelRole");
+    var applySectionDesc = document.getElementById("applySectionDesc");
+    var applyFormNote = document.getElementById("applyFormNote");
+
+    if (btnApplyPlayer) btnApplyPlayer.classList.toggle("active", currentApplyMode === "player");
+    if (btnApplyStaff) btnApplyStaff.classList.toggle("active", currentApplyMode === "staff");
+
+    if (currentApplyMode === "staff") {
+        if (labelName) labelName.textContent = "Ad Soyad / Nick";
+        if (appNameInput) appNameInput.placeholder = "Adın ve soyadın";
+        if (groupId) groupId.style.display = "none";
+        if (appIdInput) {
+            appIdInput.required = false;
+            appIdInput.value = "";
+        }
+        if (labelRole) labelRole.textContent = "Teknik Ekip Görevi";
+        if (applySectionDesc) applySectionDesc.textContent = "Teknik ekip (Koç, Analist, Menajer vb.) başvurusu oluştur ve WhatsApp'a gönder.";
+        if (applyFormNote) applyFormNote.textContent = "Yazdıkların yukarıdaki hazır mesaja işlenir ve doğrudan WhatsApp'a yönlendirilir.";
+    } else {
+        if (labelName) labelName.textContent = "PUBG Mobile Nick";
+        if (appNameInput) appNameInput.placeholder = "Oyun içi adın";
+        if (groupId) groupId.style.display = "flex";
+        if (appIdInput) {
+            appIdInput.required = true;
+        }
+        if (labelRole) labelRole.textContent = "Rol";
+        if (applySectionDesc) applySectionDesc.textContent = "Glasgow Esports oyuncu kadrosuna katılmak için formu doldur ve WhatsApp'a gönder.";
+        if (applyFormNote) applyFormNote.textContent = "Başvurun gönderilmeden önce mevcut takım oyuncularının Nick ve ID bilgileriyle karşılaştırılır. Eşleşme bulunursa başvuru gönderilmez.";
+    }
+
+    populateRoleOptions(currentApplyMode, preselectedRole || "");
+}
+
+function openWhatsAppWithFallback(message, noticeEl) {
+    var whatsappUrl = buildWhatsAppUrl(message);
+    var cleanNumber = String(WHATSAPP_NUMBER || "").replace(/\D/g, "");
+    var hasNumber = cleanNumber.length >= 10;
+
+    noticeEl.textContent = hasNumber
+        ? "Hazır mesaj WhatsApp sohbetine aktarılıyor."
+        : "Hazır mesaj oluşturuldu. WhatsApp'a yönlendiriliyorsun.";
+    noticeEl.className = "form-notice success";
+    noticeEl.hidden = false;
+
+    var newWindow = window.open(whatsappUrl, "_blank");
+
+    if (!newWindow) {
+        noticeEl.textContent = "WhatsApp açılamadı. Aşağıdaki bağlantıyı kullanarak tekrar deneyebilirsin.";
+        noticeEl.className = "form-notice error";
+        var link = document.createElement("a");
+        link.href = whatsappUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "WhatsApp üzerinden başvuruyu aç";
+        link.style.display = "inline-block";
+        link.style.marginTop = "10px";
+        link.style.color = "#bd83ff";
+
+        noticeEl.appendChild(document.createElement("br"));
+        noticeEl.appendChild(link);
+    }
+}
+
+function showNotice(noticeEl, message, type) {
+    noticeEl.textContent = message;
+    noticeEl.className = "form-notice " + (type || "");
+    noticeEl.hidden = false;
+}
+
+function hideNotice(noticeEl) {
+    noticeEl.hidden = true;
+    noticeEl.textContent = "";
+    noticeEl.className = "form-notice";
+}
+
+function buildReadySponsorMessage() {
+    var spBrandInput = document.getElementById("spBrand");
+    var spContactNameInput = document.getElementById("spContactName");
+    var spPhoneInput = document.getElementById("spPhone");
+    var spTypeInput = document.getElementById("spType");
+    var spDetailsInput = document.getElementById("spDetails");
+
+    return [
+        "GLASGOW ESPORTS - SPONSORLUK BAŞVURUSU",
+        "",
+        "Marka / Kurum: " + ((spBrandInput && spBrandInput.value.trim()) || "Belirtilmedi"),
+        "Yetkili Ad Soyad: " + ((spContactNameInput && spContactNameInput.value.trim()) || "Belirtilmedi"),
+        "İletişim Numarası: " + ((spPhoneInput && spPhoneInput.value.trim()) || "Belirtilmedi"),
+        "Sponsorluk Türü: " + ((spTypeInput && spTypeInput.value) || "Belirtilmedi"),
+        "Detaylar: " + ((spDetailsInput && spDetailsInput.value.trim()) || "Belirtilmedi")
+    ].join("\n");
+}
+
+function updateReadySponsorText() {
+    var sponsorReadyText = document.getElementById("sponsorReadyText");
+    if (sponsorReadyText) {
+        sponsorReadyText.value = buildReadySponsorMessage();
+    }
+}
+
+function normalizeNickname(value) {
+    return String(value || "")
+        .replace(/\s+/g, "")
+        .trim()
+        .toLowerCase();
+}
+
+(function init() {
+    var closePlayerModalBtn = document.getElementById("closePlayerModalBtn");
+    var playerModalBackdrop = document.getElementById("playerModalBackdrop");
+    var sheetCopyBtn = document.getElementById("sheetCopyBtn");
+    var closeCopyChooserBtn = document.getElementById("closeCopyChooserBtn");
+    var copyChooserBackdrop = document.getElementById("copyChooserBackdrop");
+
+    if (closePlayerModalBtn) closePlayerModalBtn.onclick = closePlayerModal;
+    if (playerModalBackdrop) {
+        playerModalBackdrop.onclick = function (e) {
+            if (e.target === playerModalBackdrop) closePlayerModal();
+        };
+    }
+
+    if (sheetCopyBtn) sheetCopyBtn.onclick = openCopyChooser;
+    if (closeCopyChooserBtn) closeCopyChooserBtn.onclick = closeCopyChooser;
+    if (copyChooserBackdrop) {
+        copyChooserBackdrop.onclick = function (e) {
+            if (e.target === copyChooserBackdrop) closeCopyChooser();
+        };
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            if (copyChooserBackdrop && copyChooserBackdrop.classList.contains("open")) {
+                closeCopyChooser();
+            } else if (playerModalBackdrop && playerModalBackdrop.classList.contains("open")) {
+                closePlayerModal();
+            } else {
+                openTab("home");
+            }
+        }
+    });
+
+    var currentPlayers = [
+        { nickname: "ShawlesMVP", id: "51377654345" },
+        { nickname: "REGBrezka77", id: "5761429699" },
+        { nickname: "SLOIRA", id: "52120082760" },
+        { nickname: "Xinguxy", id: "" }
+    ];
+
+    var applicationForm = document.getElementById("applicationForm");
+    var applicationNotice = document.getElementById("applicationNotice");
+    var copyApplyReadyBtn = document.getElementById("copyApplyReadyBtn");
+
+    if (copyApplyReadyBtn) {
+        copyApplyReadyBtn.onclick = function () {
+            var applyReadyText = document.getElementById("applyReadyText");
+            if (applyReadyText) {
+                copyToClipboard(applyReadyText.value, function () {
+                    showToast("Başvuru metni kopyalandı");
+                });
+            }
+        };
+    }
+
+    if (applicationForm) {
+        applicationForm.addEventListener("input", function () {
+            hideNotice(applicationNotice);
+            updateReadyApplicationText();
+        });
+        applicationForm.addEventListener("change", function () {
+            hideNotice(applicationNotice);
+            updateReadyApplicationText();
+        });
+
+        applicationForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            hideNotice(applicationNotice);
+            updateReadyApplicationText();
+
+            var appNameInput = document.getElementById("appName");
+            var appIdInput = document.getElementById("appId");
+            var nickname = appNameInput ? appNameInput.value.trim() : "";
+            var playerId = appIdInput ? appIdInput.value.trim() : "";
+
+            if (currentApplyMode === "player") {
+                var normalizedNickname = normalizeNickname(nickname);
+                var matchedPlayer = null;
+
+                for (var k = 0; k < currentPlayers.length; k++) {
+                    var p = currentPlayers[k];
+                    if (normalizeNickname(p.nickname) === normalizedNickname || (p.id && p.id === playerId)) {
+                        matchedPlayer = p;
+                        break;
+                    }
+                }
+
+                if (matchedPlayer) {
+                    var matchType = (matchedPlayer.id && matchedPlayer.id === playerId) ? "PUBG Mobile ID" : "oyuncu Nick'i";
+                    showNotice(
+                        applicationNotice,
+                        "Başvuru gönderilemedi. Girdiğin " + matchType +
+                        " mevcut Glasgow Esports kadrosundaki " +
+                        matchedPlayer.nickname + " oyuncusuyla eşleşiyor.",
+                        "error"
+                    );
+                    return;
+                }
+            }
+
+            openWhatsAppWithFallback(buildReadyApplicationMessage(), applicationNotice);
+        });
+    }
+
+    var sponsorForm = document.getElementById("sponsorForm");
+    var sponsorNotice = document.getElementById("sponsorNotice");
+    var copySponsorReadyBtn = document.getElementById("copySponsorReadyBtn");
+
+    if (copySponsorReadyBtn) {
+        copySponsorReadyBtn.onclick = function () {
+            var sponsorReadyText = document.getElementById("sponsorReadyText");
+            if (sponsorReadyText) {
+                copyToClipboard(sponsorReadyText.value, function () {
+                    showToast("Sponsorluk metni kopyalandı");
+                });
+            }
+        };
+    }
+
+    if (sponsorForm && sponsorNotice) {
+        sponsorForm.addEventListener("input", function () {
+            hideNotice(sponsorNotice);
+            updateReadySponsorText();
+        });
+        sponsorForm.addEventListener("change", function () {
+            hideNotice(sponsorNotice);
+            updateReadySponsorText();
+        });
+
+        sponsorForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            hideNotice(sponsorNotice);
+            updateReadySponsorText();
+            openWhatsAppWithFallback(buildReadySponsorMessage(), sponsorNotice);
+        });
+    }
+
+    setApplyMode("player", "");
+    updateReadySponsorText();
+})();
+</script>
+
+</body>
+</html>
