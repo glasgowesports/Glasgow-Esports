@@ -333,6 +333,34 @@ main {
     color: #ffffff;
 }
 
+.top-calendar-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.top-cal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 9px;
+    border: 1px solid rgba(173, 104, 255, .48);
+    background: rgba(139, 53, 255, .22);
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+}
+
+.top-cal-btn:hover {
+    background: rgba(139, 53, 255, .38);
+    border-color: var(--purple2);
+}
+
 .sub-panel {
     display: none;
 }
@@ -448,6 +476,11 @@ main {
     background: #a45cff;
 }
 
+.btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
 .btn-secondary {
     background: rgba(139, 53, 255, .18);
     color: white;
@@ -455,6 +488,39 @@ main {
 
 .btn-secondary:hover {
     background: rgba(139, 53, 255, .32);
+}
+
+.btn-success {
+    background: rgba(22, 163, 74, .28);
+    border-color: #22c55e;
+    color: #bbf7d0;
+}
+
+.btn-success:hover {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.btn-warning {
+    background: rgba(217, 119, 6, .28);
+    border-color: #f59e0b;
+    color: #fde68a;
+}
+
+.btn-warning:hover {
+    background: #d97706;
+    color: #ffffff;
+}
+
+.btn-danger {
+    background: rgba(220, 38, 38, .28);
+    border-color: #ef4444;
+    color: #fecaca;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+    color: #ffffff;
 }
 
 .btn-sm {
@@ -477,6 +543,7 @@ main {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
+    align-items: start;
 }
 
 .card {
@@ -494,8 +561,28 @@ main {
 
 .card p {
     color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.6;
+}
+
+.card p + p {
+    margin-top: 8px;
+}
+
+.past-meta-lines {
+    color: #e4dcf0;
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.55;
+    margin-top: 2px;
+}
+
+.past-meta-lines strong {
+    color: var(--purple2);
+}
+
+.tournament-card-wrapper {
+    display: flex;
+    flex-direction: column;
 }
 
 .tournament-block + .tournament-block {
@@ -526,7 +613,7 @@ main {
 
 .option-choice-tag {
     display: inline-block;
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 5px;
     background: rgba(139, 53, 255, .22);
     border: 1px solid rgba(173, 104, 255, .45);
@@ -536,9 +623,37 @@ main {
     margin: 0 2px;
 }
 
-.live-tag {
+.middle-condition-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.middle-condition-divider::before,
+.middle-condition-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(173, 104, 255, .35);
+}
+
+.middle-condition-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(139, 53, 255, .26);
+    border: 1px solid var(--purple2);
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+a.live-tag {
     display: inline-block;
-    padding: 1px 7px;
+    padding: 1px 8px;
     border-radius: 5px;
     background: rgba(220, 45, 85, .24);
     border: 1px solid rgba(255, 95, 130, .55);
@@ -546,6 +661,12 @@ main {
     font-size: 11.5px;
     font-weight: 700;
     margin-left: 4px;
+    cursor: pointer;
+}
+
+a.live-tag:hover {
+    background: rgba(220, 45, 85, .4);
+    color: #ffffff;
 }
 
 .calendar-actions {
@@ -558,75 +679,26 @@ main {
 }
 
 .cal-btn {
-    flex: 1 1 135px;
+    flex: 1 1 100%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 8px 11px;
+    padding: 9px 12px;
     border-radius: 8px;
-    border: 1px solid rgba(173, 104, 255, .42);
-    background: rgba(139, 53, 255, .18);
+    border: 1px solid rgba(173, 104, 255, .48);
+    background: rgba(139, 53, 255, .22);
     color: #ffffff;
     font-family: 'Orbitron', sans-serif;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     cursor: pointer;
 }
 
 .cal-btn:hover {
-    background: rgba(139, 53, 255, .36);
+    background: rgba(139, 53, 255, .38);
     border-color: var(--purple2);
-}
-
-.cal-btn.android {
-    background: rgba(45, 175, 110, .16);
-    border-color: rgba(64, 210, 140, .48);
-    color: #b7f7d8;
-}
-
-.cal-btn.android:hover {
-    background: rgba(45, 175, 110, .3);
-}
-
-.badge-eliminated {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    background: rgba(180, 35, 70, .18);
-    border: 1px solid rgba(214, 75, 112, .5);
-    color: #ff9ab5;
-}
-
-.badge-advanced {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    background: rgba(45, 175, 110, .18);
-    border: 1px solid rgba(64, 210, 140, .5);
-    color: #7ef2ba;
-}
-
-.badge-upcoming {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    background: rgba(139, 53, 255, .2);
-    border: 1px solid var(--purple);
-    color: var(--purple2);
 }
 
 .tournament-note-box {
@@ -640,6 +712,10 @@ main {
     line-height: 1.5;
 }
 
+.tournament-top-note {
+    margin-bottom: 16px;
+}
+
 .tournament-note-box strong {
     color: var(--purple2);
     font-family: 'Orbitron', sans-serif;
@@ -647,7 +723,170 @@ main {
     letter-spacing: 1px;
 }
 
+/* LİVE / RESULT GÖRÜNÜMÜ (TUŞUN ALTINDA AÇILIR) */
+
+.live-result-inline-box {
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(22, 15, 36, .98), rgba(11, 8, 18, .98));
+    border: 1px solid var(--purple);
+}
+
+.live-result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.live-result-header h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14.5px;
+}
+
+.live-result-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.lr-match-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lr-match-btn.active {
+    background: var(--purple);
+    border-color: var(--purple2);
+    color: #ffffff;
+}
+
+.lr-shot-box {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #090610;
+    border: 1px solid rgba(173, 104, 255, .28);
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.lr-shot-box img {
+    max-width: 100%;
+    max-height: 290px;
+    border-radius: 8px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 6px;
+}
+
+.lr-shot-caption {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple2);
+    letter-spacing: 0.5px;
+}
+
+.lr-players-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(10, 7, 16, .85);
+    border: 1px solid rgba(173, 104, 255, .22);
+    font-size: 14.5px;
+}
+
+.lr-player-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.lr-player-line strong {
+    color: var(--purple2);
+}
+
+.lr-summary-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(24, 15, 42, .95);
+    border: 1px solid rgba(173, 104, 255, .42);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14.5px;
+}
+
+.lr-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.lr-summary-row span {
+    color: #e3daf0;
+}
+
+.lr-summary-row strong {
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12.5px;
+}
+
 /* ÇEKİLİŞ SAYFASI */
+
+.raffle-hero-banner {
+    margin-bottom: 18px;
+    padding: 18px 20px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(139, 53, 255, .26), rgba(18, 12, 29, .96));
+    border: 1px solid var(--purple);
+}
+
+.raffle-hero-banner h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(16px, 2.8vw, 20px);
+    margin-bottom: 6px;
+}
+
+.raffle-hero-banner p {
+    color: #e1d7ef;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.raffle-rules-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: #dcd3ea;
+}
+
+.raffle-rules-list li {
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: rgba(10, 7, 16, .75);
+    border: 1px solid rgba(173, 104, 255, .16);
+}
 
 .raffle-status-pill {
     display: inline-block;
@@ -661,6 +900,18 @@ main {
     font-weight: 700;
     letter-spacing: 1px;
     margin-bottom: 10px;
+}
+
+.raffle-status-pill.active-live {
+    background: rgba(34, 197, 94, .18);
+    border-color: rgba(74, 222, 128, .6);
+    color: #86efac;
+}
+
+.raffle-status-pill.ended {
+    background: rgba(239, 68, 68, .18);
+    border-color: rgba(248, 113, 113, .6);
+    color: #fca5a5;
 }
 
 .prize-visual-box {
@@ -720,74 +971,38 @@ main {
     color: #ffffff;
 }
 
-.raffle-conditions-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin-top: 8px;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.raffle-conditions-list li::before {
-    content: "✦ ";
-    color: var(--purple2);
-}
-
-.raffle-stat-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: rgba(139, 53, 255, .14);
-    border: 1px solid rgba(173, 104, 255, .3);
-    font-size: 14.5px;
-}
-
-.raffle-stat-bar strong {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--purple2);
-}
-
 .raffle-section-block {
     margin-top: 18px;
 }
 
-.checkbox-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 9px;
-    background: #0b0811;
-    border: 1px solid rgba(173, 104, 255, .25);
-    cursor: pointer;
-    font-size: 14.5px;
-    color: #e8dff3;
+.raffle-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
 }
 
-.checkbox-row input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    margin-top: 2px;
-    accent-color: var(--purple);
-    flex-shrink: 0;
+.raffle-table th,
+.raffle-table td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(173, 104, 255, .18);
+    font-size: 14px;
 }
 
-.winner-list,
-.participant-list {
+.raffle-table th {
+    color: var(--purple2);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11.5px;
+}
+
+.winner-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin-top: 10px;
 }
 
-.winner-item,
-.participant-item {
+.winner-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -805,6 +1020,10 @@ main {
     font-size: 12px;
 }
 
+.winner-item.reserve-item strong {
+    color: #fcd34d;
+}
+
 .admin-panel-box {
     margin-top: 22px;
     padding: 18px;
@@ -813,21 +1032,15 @@ main {
     border: 1px dashed rgba(173, 104, 255, .48);
 }
 
-.admin-panel-header {
+.admin-pass-row {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
+    align-items: center;
+    margin-top: 8px;
 }
 
-.admin-controls-body {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(173, 104, 255, .22);
-}
-
-/* ANİMASYONLU 1-2-3 ÇEKİLİŞ SAHNESİ */
+/* ANİMASYONLU 1-2-3 + YEDEKLER ÇEKİLİŞ SAHNESİ */
 
 .raffle-draw-stage {
     margin: 14px 0 18px;
@@ -874,6 +1087,13 @@ main {
     gap: 10px;
 }
 
+.raffle-reserve-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
 .raffle-slot-card {
     padding: 12px;
     border-radius: 10px;
@@ -889,6 +1109,11 @@ main {
     transform: translateY(0);
     border-color: #40d28c;
     background: rgba(35, 150, 90, .14);
+}
+
+.raffle-slot-card.reserve-slot.revealed {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, .14);
 }
 
 .raffle-slot-rank {
@@ -994,7 +1219,7 @@ main {
     align-self: center;
 }
 
-/* OYUNCU DETAY SAYFA PENCERESİ (TAM EKRAN DEĞİL) */
+/* OYUNCU DETAY SAYFA PENCERESİ */
 
 .player-modal-backdrop {
     position: fixed;
@@ -1142,8 +1367,6 @@ main {
     font-weight: 600;
 }
 
-/* OYUNCU SOSYAL MEDYA BUTONLARI (SADECE PLATFORM ADI GÖRÜNÜR) */
-
 .player-social-links {
     display: flex;
     flex-wrap: wrap;
@@ -1178,8 +1401,6 @@ main {
     opacity: 0.45;
     pointer-events: none;
 }
-
-/* SAYFANIN EN ALT ORTASINDAKİ KOPYALA BUTONU */
 
 .sheet-bottom-bar {
     position: sticky;
@@ -1607,7 +1828,8 @@ footer p {
     .roster-grid,
     .contact-grid,
     .form-grid,
-    .raffle-stage-slots {
+    .raffle-stage-slots,
+    .raffle-reserve-slots {
         grid-template-columns: 1fr;
     }
 
@@ -1694,32 +1916,40 @@ footer p {
             </div>
         </section>
 
-        <!-- HAKKIMIZDA -->
+        <!-- HAKKIMIZDA (4 KART · GENİŞLETİLMİŞ METİNLER) -->
         <section class="tab-section" id="about">
             <div class="container">
                 <div class="section-heading">
                     <span>WHO WE ARE</span>
                     <h2>HAKKIMIZDA</h2>
                     <div class="purple-line"></div>
-                    <p>Glasgow Esports'un hedefleri ve takım anlayışı.</p>
+                    <p>Glasgow Esports'un kimliği, uzun vadeli hedefleri, takım kültürü ve rekabetçi yaklaşımı.</p>
                 </div>
 
                 <div class="cards-grid">
-                    <div class="card">
+                    <div class="card info-card">
+                        <span class="card-tag">IDENTITY &amp; VISION</span>
                         <h3>GLASGOW ESPORTS</h3>
-                        <p>Glasgow Esports, PUBG Mobile alanında rekabet etmeyi, gelişmeyi ve başarı elde etmeyi hedefleyen bir espor takımıdır.</p>
+                        <p>Glasgow Esports, PUBG Mobile rekabetçi sahnesinde sürdürülebilir başarı üretmek amacıyla kurulmuş organize bir espor takımıdır.</p>
+                        <p>Oyun içi stratejiyi, istikrarlı kadro yapısını ve topluluk etkileşimini bir araya getirerek her turnuvada üst sıraları zorlayan kalıcı bir marka olmayı amaçlıyoruz.</p>
                     </div>
-                    <div class="card">
+                    <div class="card info-card">
+                        <span class="card-tag">GOALS &amp; ROADMAP</span>
                         <h3>HEDEFLERİMİZ</h3>
-                        <p>Takım uyumunu geliştirmek, turnuvalarda mücadele etmek ve Glasgow Esports adını daha geniş kitlelere duyurmak.</p>
+                        <p>Kısa vadede scrim ve günlük turnuva temposunda takım içi uyumu en üst seviyeye çıkarmak, orta ve uzun vadede ise majör organizasyonlarda istikrarlı dereceler elde etmek temel hedeflerimizdir.</p>
+                        <p>Aynı zamanda oyuncularımızın bireysel ve takımsal gelişimini destekleyerek Glasgow Esports ismini daha geniş kitlelere ulaştırmak istiyoruz.</p>
                     </div>
-                    <div class="card">
+                    <div class="card info-card">
+                        <span class="card-tag">TEAM CULTURE</span>
                         <h3>TAKIM ANLAYIŞIMIZ</h3>
-                        <p>Disiplin, iletişim, saygı ve düzenli çalışma anlayışını ön planda tutuyoruz.</p>
+                        <p>Başarının yalnızca mekanik yetenekle değil, güçlü iletişim ve karşılıklı saygıyla geldiğine inanıyoruz. Maç içi çağrılarda netlik, maç sonrasında ise yapıcı analiz kültürümüzün merkezindedir.</p>
+                        <p>Antrenman saatlerine sadakat, sorumluluk bilinci ve birbirini tamamlayan rol dağılımı takımımızın vazgeçilmez standartlarıdır.</p>
                     </div>
-                    <div class="card">
+                    <div class="card info-card">
+                        <span class="card-tag">COMPETITIVE SPIRIT</span>
                         <h3>REKABET</h3>
-                        <p>Hedefimiz yalnızca katılmak değil, her mücadelede kendimizi geliştirerek daha ileriye gitmek.</p>
+                        <p>Her maça yeni bir sınav olarak yaklaşan rekabetçi yapımızla, alınan sonuçları hem galibiyette hem de mağlubiyette bir sonraki oyuna hazırlık fırsatı olarak değerlendiriyoruz.</p>
+                        <p>Amacımız yalnızca fikstürde yer almak değil; baskı altında soğukkanlı kalabilen, oyun okuma gücü yüksek ve her mücadelede bir adım daha ileri giden bir kadro ortaya koymaktır.</p>
                     </div>
                 </div>
             </div>
@@ -1836,9 +2066,18 @@ footer p {
                     <p>Katılacağımız ve katıldığımız turnuvaların programı, sonuçları ve takvim hatırlatıcıları.</p>
                 </div>
 
+                <div class="tournament-note-box tournament-top-note">
+                    <strong>BİLGİLENDİRME:</strong> STCxSTA Grubumuz A Olarak Belirlendi / Tarih Belirlenince Site Güncellenicektir)
+                </div>
+
                 <div class="sub-tabs" role="tablist" aria-label="Turnuva Bölümleri">
                     <button type="button" class="sub-tab-btn active" id="tabBtnUpcoming" onclick="switchTournamentTab('panel-upcoming', this)">Katılacağımız Turnuvalar</button>
                     <button type="button" class="sub-tab-btn" id="tabBtnPast" onclick="switchTournamentTab('panel-past', this)">Katıldığımız Turnuvalar</button>
+                </div>
+
+                <div class="top-calendar-bar">
+                    <button type="button" class="top-cal-btn" onclick="downloadAllAppleCalendar()">iPhone takvime ekle</button>
+                    <button type="button" class="top-cal-btn" onclick="openAllGoogleCalendar()">Android takvime ekle</button>
                 </div>
 
                 <!-- İLK SEKME: KATILACAĞIMIZ TURNUVALAR -->
@@ -1846,60 +2085,37 @@ footer p {
                     <div class="cards-grid" id="upcomingScheduleGrid"></div>
 
                     <div class="tournament-note-box">
-                        <strong>BİLGİLENDİRME:</strong> STCxSTA 6K’lık Lig (Gruplar Falan 01/01/2027’de Belli Olucak)
+                        <strong>Not:</strong> Yayınlı Yazılanlara Basıldığında Yayın Hesabına Atıcaktır, İzleyip Destek Veren Herkese Teşekkürler
                     </div>
                 </div>
 
                 <!-- İKİNCİ SEKME: KATILDIĞIMIZ TURNUVALAR -->
                 <div class="sub-panel" id="panel-past">
-                    <div class="cards-grid">
-                        <div class="card info-card">
-                            <span class="card-tag">READY4</span>
-                            <h3>2. AÇIK ELEME</h3>
-
-                            <div class="tournament-details">
-                                <div class="tournament-block">
-                                    <div class="tournament-subhead">Çeyrek Final - 29 Aralık 19:00</div>
-                                    <div><strong>Format:</strong> 2 Maç - İlk 8</div>
-                                    <div><strong>1. Maç:</strong> 5 kill · 3.lük · Toplam 10 puan</div>
-                                    <div><strong>2. Maç:</strong> 6 Kill · 5.lik · Toplam 9</div>
-                                    <div><strong>PP:</strong> 8 Puan · <strong>KP:</strong> 11 Puan · <strong>TP:</strong> 19 Puan</div>
-                                    <div><strong>Sıralama:</strong> 2</div>
-                                    <span class="badge-advanced">İLERLENDİ → YARI FİNAL</span>
-                                </div>
-
-                                <div class="tournament-block">
-                                    <div class="tournament-subhead">Yarı Final - 29 Aralık 20:45</div>
-                                    <div><strong>Format:</strong> 3 Maç - İlk 4</div>
-                                    <div><strong>1. Maç:</strong> 3 kill · 11.lik · Toplam 3 puan</div>
-                                    <div><strong>2. Maç:</strong> 6 Kill · 6.lik · Toplam 8</div>
-                                    <div><strong>3. Maç:</strong> 3 Kill · 9.luk · Toplam: 3 Puan</div>
-                                    <div><strong>PP:</strong> 2 Puan · <strong>KP:</strong> 12 Puan · <strong>TP:</strong> 14 Puan</div>
-                                    <div><strong>Sıralama:</strong> 6</div>
-                                    <span class="badge-eliminated">ELENİLDİ</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="cards-grid" id="pastTournamentsGrid"></div>
                 </div>
 
             </div>
         </section>
 
-        <!-- ÇEKİLİŞ (TIKTOK / INSTAGRAM / YOUTUBE) -->
+        <!-- ÇEKİLİŞ (5000 TAKİPÇİ ÖZEL ÇEKİLİŞİ · INSTAGRAM / TIKTOK / YOUTUBE) -->
         <section class="tab-section" id="raffle">
             <div class="container">
                 <div class="section-heading">
-                    <span>GIVEAWAY · 5.000 FOLLOWER MILESTONE</span>
+                    <span>GIVEAWAY · 5000 FOLLOWERS SPECIAL</span>
                     <h2>ÇEKİLİŞ</h2>
                     <div class="purple-line"></div>
-                    <p>TikTok, Instagram ve YouTube hesaplarımızda ayrı ayrı 5.000 takipçiye ulaştığımızda 3 ayrı çekiliş yapılacaktır.</p>
+                    <p>Aktif sekme: <strong id="activePlatformLabel" style="color:var(--purple2);">Instagram</strong> — 3 Platform, 3 Ayrı Çekiliş (Toplam 9 Kazanan).</p>
+                </div>
+
+                <div class="raffle-hero-banner">
+                    <h3>🦅 GLASGOW ESPORTS | 5000 TAKİPÇİ ÖZEL ÇEKİLİŞİ! 🎉</h3>
+                    <p>Glasgow Esports olarak 5000 takipçiye ulaştığımızda sizler için büyük bir çekiliş düzenliyoruz! Birbirinden güzel ödüller sizleri bekliyor. 🔥 — <strong>HEDEFİMİZ 5000 TAKİPÇİ!</strong></p>
                 </div>
 
                 <div class="sub-tabs" role="tablist" aria-label="Çekiliş Platformları">
-                    <button type="button" class="sub-tab-btn active" onclick="switchRafflePlatform('tiktok', this)">TikTok</button>
-                    <button type="button" class="sub-tab-btn" onclick="switchRafflePlatform('instagram', this)">Instagram</button>
-                    <button type="button" class="sub-tab-btn" onclick="switchRafflePlatform('youtube', this)">YouTube</button>
+                    <button type="button" class="sub-tab-btn active" data-platform="instagram" onclick="selectRafflePlatform('instagram')">Instagram</button>
+                    <button type="button" class="sub-tab-btn" data-platform="tiktok" onclick="selectRafflePlatform('tiktok')">TikTok</button>
+                    <button type="button" class="sub-tab-btn" data-platform="youtube" onclick="selectRafflePlatform('youtube')">YouTube</button>
                 </div>
 
                 <div id="raffleDynamicContainer"></div>
@@ -1926,8 +2142,8 @@ footer p {
                     <div class="cards-grid">
                         <div class="card info-card">
                             <span class="card-tag">CONTRACT &amp; ROSTER</span>
-                            <h3>REGBrezka77 ve Woex İle Anlaşmaya Varıldı!</h3>
-                            <p>Oyuncularımız Doruk "REGBrezka77" ve Mustafa "Woex" resmi takım sözleşmesi imzalanmıştır. Yeni dönemde kendilerine başarılar diliyoruz.</p>
+                            <h3>REGBrezka77 ve Woex ile sözleşme yapıldı</h3>
+                            <p>Oyuncularımız Doruk "REGBrezka77" ve Mustafa "Woex" ile resmi takım sözleşmesi imzalanmıştır. Yeni dönemde kendilerine başarılar diliyoruz.</p>
                             <button type="button" class="btn btn-primary btn-sm" onclick="goToTeamRoster()">
                                 Gör
                             </button>
@@ -2091,7 +2307,6 @@ footer p {
                     <button type="button" class="sub-tab-btn" id="tabBtnAndroid" onclick="switchInstallTab('panel-android', this)">Android</button>
                 </div>
 
-                <!-- IPHONE SEKME -->
                 <div class="sub-panel active" id="panel-iphone">
                     <div class="card info-card">
                         <span class="card-tag">IOS · SAFARI</span>
@@ -2106,7 +2321,6 @@ footer p {
                                     <span>Glasgow Esports web sitesini iPhone'unda Safari tarayıcısında aç.</span>
                                 </div>
                             </div>
-
                             <div class="install-step-item">
                                 <div class="step-badge">2</div>
                                 <div class="step-content">
@@ -2114,7 +2328,6 @@ footer p {
                                     <span>Ekranın alt kısmındaki ortada yer alan Paylaş (yukarı ok çıkan kare) butonuna bas.</span>
                                 </div>
                             </div>
-
                             <div class="install-step-item">
                                 <div class="step-badge">3</div>
                                 <div class="step-content">
@@ -2122,7 +2335,6 @@ footer p {
                                     <span>Açılan menüyü biraz aşağı kaydır ve "Ana Ekrana Ekle" seçeneğine dokun.</span>
                                 </div>
                             </div>
-
                             <div class="install-step-item">
                                 <div class="step-badge">4</div>
                                 <div class="step-content">
@@ -2134,7 +2346,6 @@ footer p {
                     </div>
                 </div>
 
-                <!-- ANDROID SEKME -->
                 <div class="sub-panel" id="panel-android">
                     <div class="card info-card">
                         <span class="card-tag">ANDROID · CHROME</span>
@@ -2149,7 +2360,6 @@ footer p {
                                     <span>Glasgow Esports web sitesini Android cihazında Google Chrome tarayıcısında aç.</span>
                                 </div>
                             </div>
-
                             <div class="install-step-item">
                                 <div class="step-badge">2</div>
                                 <div class="step-content">
@@ -2157,7 +2367,6 @@ footer p {
                                     <span>Tarayıcının sağ üst köşesinde yer alan üç nokta simgesine bas.</span>
                                 </div>
                             </div>
-
                             <div class="install-step-item">
                                 <div class="step-badge">3</div>
                                 <div class="step-content">
@@ -2165,7 +2374,6 @@ footer p {
                                     <span>Açılan menüden "Ana ekrana ekle" veya "Uygulamayı yükle" seçeneğine dokun.</span>
                                 </div>
                             </div>
-
                             <div class="install-step-item">
                                 <div class="step-badge">4</div>
                                 <div class="step-content">
@@ -2331,8 +2539,11 @@ footer p {
 /* WHATSAPP NUMARASI */
 var WHATSAPP_NUMBER = "905457267061";
 
+/* YAYIN HESABI LİNKİ */
+var STREAM_URL = "https://www.tiktok.com/@bmg.org?_r=1&_t=ZS-9CizTGyRQSm";
+
 /* YÖNETİCİ PANELİ ŞİFRESİ */
-var ADMIN_PIN = "gg2027";
+var ADMIN_PIN = "glasgow2027emir61";
 
 var playersData = {
     shawles: {
@@ -2369,7 +2580,7 @@ var playersData = {
         age: "16",
         role: "Fragger",
         id: "5761429699",
-        contract: "Aktif Kadro • 2027",
+        contract: "Sözleşmeli Oyuncu",
         sensitivityCode: "YAKINDA",
         controlCode: "YAKINDA",
         photo: "doruk.png",
@@ -2383,7 +2594,7 @@ var playersData = {
         age: "16",
         role: "Support",
         id: "52025560286",
-        contract: "Aktif Kadro • 2027",
+        contract: "Sözleşmeli Oyuncu",
         sensitivityCode: "1-7706-7856-2030-5118-355",
         controlCode: "1-7706-7701-6987-4879-822",
         photo: "mustafa.png",
@@ -2397,7 +2608,7 @@ var playersData = {
         age: "16",
         role: "Support",
         id: "510054845",
-        contract: "Yedek · 2027",
+        contract: "Aktif Kadro · 2027",
         sensitivityCode: "1-7706-7606-7772-5050-050",
         controlCode: "1-7706-7606-7772-5050-049",
         photo: "yusuf.png",
@@ -2407,52 +2618,87 @@ var playersData = {
     }
 };
 
+/* KATILACAĞIMIZ TURNUVALAR (HER ETKİNLİK KENDİ TARİH VE SAATİYLE TAKVİME EKLENİR) */
 var scheduleData = [
-    {
-        dayLabel: "OCAK 1 CUMA",
-        title: "DAILY SCRIM",
-        dateStr: "20270101",
-        startHour: "180000",
-        endHour: "235900",
-        summary: "Glasgow Esports - Ocak 1 Cuma Turnuva Programı",
-        description: "Ocak 1 Cuma: 18:00 / 21:00 / 00:30 Daily Scrim",
-        blocks: [
-            { subhead: "Daily Scrim", lines: ["<strong>Turnuva Saatleri:</strong> 18:00 / 21:00 / 00:30"] }
-        ]
-    },
     {
         dayLabel: "OCAK 2 CUMARTESİ",
         title: "NVL ORGANİZASYON · DAILY",
-        dateStr: "20270102",
-        startHour: "180000",
-        endHour: "235900",
-        summary: "Glasgow Esports - Ocak 2 Cumartesi Turnuva Programı",
-        description: "NVL ORGANİZASYON 21:00 Event (Yayınlı) - 18:00 / 00:30 Daily",
+        calendarEvents: [
+            {
+                dateStr: "20270102",
+                startHour: "180000",
+                endHour: "200000",
+                summary: "Glasgow Esports - Daily (18:00)",
+                description: "Ocak 2 Cumartesi: 18:00 Daily"
+            },
+            {
+                dateStr: "20270102",
+                startHour: "210000",
+                endHour: "230000",
+                summary: "Glasgow Esports - NVL ORGANİZASYON Event (Yayınlı)",
+                description: "Ocak 2 Cumartesi: NVL ORGANİZASYON 21:00 Event (Yayınlı)"
+            }
+        ],
         blocks: [
-            { subhead: "NVL ORGANİZASYON", lines: ["<strong>Turnuva Saati:</strong> 21:00 Event <span class=\"live-tag\">YAYINLI</span>"] },
-            { subhead: "Daily", lines: ["<strong>Turnuva Saatleri:</strong> 18:00 / 00:30"] }
+            {
+                subhead: "NVL ORGANİZASYON",
+                lines: ["<strong>Turnuva Saati:</strong> 21:00 Event <a href=\"" + STREAM_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"live-tag\">Yayınlı</a>"]
+            },
+            {
+                subhead: "Daily",
+                lines: ["<strong>Turnuva Saati:</strong> 18:00"]
+            }
         ]
     },
     {
         dayLabel: "OCAK 3 PAZAR",
         title: "DAILY",
-        dateStr: "20270103",
-        startHour: "180000",
-        endHour: "223000",
-        summary: "Glasgow Esports - Ocak 3 Pazar Turnuva Programı",
-        description: "Ocak 3 Pazar: 18:00 / 21:00 Daily",
+        calendarEvents: [
+            {
+                dateStr: "20270103",
+                startHour: "003000",
+                endHour: "023000",
+                summary: "Glasgow Esports - Daily (00:30)",
+                description: "Ocak 3 Pazar: 00:30 Daily"
+            },
+            {
+                dateStr: "20270103",
+                startHour: "180000",
+                endHour: "200000",
+                summary: "Glasgow Esports - Daily (18:00)",
+                description: "Ocak 3 Pazar: 18:00 Daily"
+            },
+            {
+                dateStr: "20270103",
+                startHour: "210000",
+                endHour: "230000",
+                summary: "Glasgow Esports - Daily (21:00)",
+                description: "Ocak 3 Pazar: 21:00 Daily"
+            }
+        ],
         blocks: [
-            { subhead: "Daily", lines: ["<strong>Turnuva Saatleri:</strong> 18:00 / 21:00"] }
+            { subhead: "Daily", lines: ["<strong>Turnuva Saatleri:</strong> 00:30/18:00/21:00"] }
         ]
     },
     {
         dayLabel: "OCAK 4 PAZARTESİ",
         title: "READY4 ÇEYREK & YARI FİNAL",
-        dateStr: "20270104",
-        startHour: "190000",
-        endHour: "220000",
-        summary: "Glasgow Esports - Ready4 Çeyrek & Yarı Final",
-        description: "Ready4 19:00 Çeyrek Final -> Ready4 20:30 Yarı Final",
+        calendarEvents: [
+            {
+                dateStr: "20270104",
+                startHour: "190000",
+                endHour: "203000",
+                summary: "Glasgow Esports - Ready4 Çeyrek Final (19:00)",
+                description: "Ocak 4 Pazartesi: Ready4 19:00 Çeyrek Final"
+            },
+            {
+                dateStr: "20270104",
+                startHour: "203000",
+                endHour: "223000",
+                summary: "Glasgow Esports - Ready4 Yarı Final (20:30)",
+                description: "Ocak 4 Pazartesi: Ready4 20:30 Yarı Final"
+            }
+        ],
         blocks: [
             { subhead: "Ready4 Çeyrek Final", lines: ["<strong>Turnuva Saati:</strong> 19:00"] },
             { subhead: "Ready4 Yarı Final", lines: ["<strong>Turnuva Saati:</strong> 20:30"] }
@@ -2460,20 +2706,23 @@ var scheduleData = [
     },
     {
         dayLabel: "OCAK 5 SALI",
-        title: "DAILY SCRIM · S2G SPONSOR · READY4 FİNAL",
-        dateStr: "20270105",
-        startHour: "180000",
-        endHour: "223000",
-        summary: "Glasgow Esports - Ocak 5 Salı Turnuva Programı",
-        description: "18:00 Daily Scrim / S2G SPONSOR Turnuvası 21:00 & (Ready4 Finale Çıkarsak) Ready4 19:00 Final",
-        blocks: [
-            { subhead: "Daily Scrim", lines: ["<strong>Turnuva Saati:</strong> 18:00"] },
+        title: "DAILY SCRIM · READY4 FİNAL",
+        calendarEvents: [
             {
-                subhead: "S2G SPONSOR Turnuvası & Ready4 Final",
+                dateStr: "20270105",
+                startHour: "180000",
+                endHour: "223000",
+                summary: "Glasgow Esports - 18:00/21:00 Daily Scrim YADA Ready4 19:00 Final",
+                description: "Ocak 5 Salı: 18:00/21:00 Daily Scrim YADA (Ready4 Finale Çıkarsak) Ready4 19:00 Final"
+            }
+        ],
+        blocks: [
+            {
+                subhead: "Seçenekli Program",
                 lines: [
-                    "<strong>Seçenek:</strong> <span class=\"option-choice-tag\">SEÇENEKLİ (&amp;)</span>",
-                    "<strong>S2G SPONSOR Turnuvası:</strong> 21:00",
-                    "<strong>Ready4 Final (Finale Çıkarsak):</strong> 19:00"
+                    "<strong>Daily Scrim:</strong> 18:00/21:00",
+                    "<strong>Seçenek:</strong> <span class=\"option-choice-tag\">YADA</span>",
+                    "<strong>(Ready4 Finale Çıkarsak):</strong> Ready4 19:00 Final"
                 ]
             }
         ]
@@ -2481,50 +2730,89 @@ var scheduleData = [
     {
         dayLabel: "OCAK 6 ÇARŞAMBA",
         title: "NVL ORGANİZASYON · DAILY SCRIM",
-        dateStr: "20270106",
-        startHour: "180000",
-        endHour: "223000",
-        summary: "Glasgow Esports - Ocak 6 Çarşamba Turnuva Programı",
-        description: "NVL ORGANİZASYON 21:00 Event (Yayınlı) / 18:00 Daily Scrim",
+        calendarEvents: [
+            {
+                dateStr: "20270106",
+                startHour: "180000",
+                endHour: "200000",
+                summary: "Glasgow Esports - Daily Scrim (18:00)",
+                description: "Ocak 6 Çarşamba: 18:00 Daily Scrim"
+            },
+            {
+                dateStr: "20270106",
+                startHour: "210000",
+                endHour: "230000",
+                summary: "Glasgow Esports - NVL ORGANİZASYON 21:00 Event (Yayınlı)",
+                description: "Ocak 6 Çarşamba: NVL ORGANİZASYON 21:00 Event (Yayınlı)"
+            }
+        ],
         blocks: [
-            { subhead: "NVL ORGANİZASYON", lines: ["<strong>Turnuva Saati:</strong> 21:00 Event <span class=\"live-tag\">YAYINLI</span>"] },
-            { subhead: "Daily Scrim", lines: ["<strong>Turnuva Saati:</strong> 18:00"] }
+            {
+                subhead: "NVL ORGANİZASYON",
+                lines: ["<strong>Turnuva Saati:</strong> 21:00 Event <a href=\"" + STREAM_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"live-tag\">Yayınlı</a>"]
+            },
+            {
+                subhead: "Daily Scrim",
+                lines: ["<strong>Turnuva Saati:</strong> 18:00"]
+            }
         ]
     },
     {
         dayLabel: "OCAK 7 PERŞEMBE",
         title: "DAILY SCRIM",
-        dateStr: "20270107",
-        startHour: "180000",
-        endHour: "223000",
-        summary: "Glasgow Esports - Ocak 7 Perşembe Turnuva Programı",
-        description: "Ocak 7 Perşembe: 18:00 / 21:00 Daily Scrim",
+        calendarEvents: [
+            {
+                dateStr: "20270107",
+                startHour: "180000",
+                endHour: "200000",
+                summary: "Glasgow Esports - Daily Scrim (18:00)",
+                description: "Ocak 7 Perşembe: 18:00 Daily Scrim"
+            },
+            {
+                dateStr: "20270107",
+                startHour: "210000",
+                endHour: "230000",
+                summary: "Glasgow Esports - Daily Scrim (21:00)",
+                description: "Ocak 7 Perşembe: 21:00 Daily Scrim"
+            }
+        ],
         blocks: [
-            { subhead: "Daily Scrim", lines: ["<strong>Turnuva Saatleri:</strong> 18:00 / 21:00"] }
+            { subhead: "Daily Scrim", lines: ["<strong>Turnuva Saatleri:</strong> 18:00/21:00"] }
         ]
     },
     {
         dayLabel: "OCAK 8 CUMA",
         title: "READY4 BÜYÜK FİNAL · DAILY · NVL EVENT",
-        dateStr: "20270108",
-        startHour: "180000",
-        endHour: "235900",
-        summary: "Glasgow Esports - Ocak 8 Cuma Turnuva Programı",
-        description: "(Ready4 Ana Etkinliğe Çıkarsak) Ready4 19:00 Büyük Final / 00 Daily Scrim & 18:00 / 00:30 Daily / NVL ORGANİZASYON 21:00 Event (Yayınlı)",
+        calendarEvents: [
+            {
+                dateStr: "20270108",
+                startHour: "003000",
+                endHour: "023000",
+                summary: "Glasgow Esports - Daily Scrim (00:30)",
+                description: "Ocak 8 Cuma: 00:30 Daily Scrim"
+            },
+            {
+                dateStr: "20270108",
+                startHour: "180000",
+                endHour: "223000",
+                summary: "Glasgow Esports - Ready4 19:00 Büyük Final / 18:00 Daily / NVL 21:00 Event",
+                description: "Ocak 8 Cuma: (Ready4 Ana Etkinliğe Çıkarsak) Ready4 19:00 Büyük Final - DURUMA GÖRE - 18:00 Daily / NVL ORGANİZASYON 21:00 Event (Yayınlı)"
+            }
+        ],
         blocks: [
             {
-                subhead: "Ready4 Büyük Final & Daily Scrim",
+                subhead: "Ready4 Büyük Final & 00:30 Daily Scrim",
                 lines: [
-                    "<strong>Seçenek:</strong> <span class=\"option-choice-tag\">SEÇENEKLİ (&amp;)</span>",
-                    "<strong>Ready4 Büyük Final (Ana Etkinliğe Çıkarsak):</strong> 19:00",
-                    "<strong>Daily Scrim:</strong> 00:00"
+                    "<strong>(Ready4 Ana Etkinliğe Çıkarsak):</strong> Ready4 19:00 Büyük Final",
+                    "<strong>Daily Scrim:</strong> 00:30"
                 ]
             },
             {
+                middleDividerText: "DURUMA GÖRE",
                 subhead: "Daily & NVL ORGANİZASYON",
                 lines: [
-                    "<strong>Daily Saatleri:</strong> 18:00 / 00:30",
-                    "<strong>NVL ORGANİZASYON:</strong> 21:00 Event <span class=\"live-tag\">YAYINLI</span>"
+                    "<strong>Daily Saati:</strong> 18:00",
+                    "<strong>NVL ORGANİZASYON:</strong> 21:00 Event <a href=\"" + STREAM_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"live-tag\">Yayınlı</a>"
                 ]
             }
         ]
@@ -2532,91 +2820,278 @@ var scheduleData = [
     {
         dayLabel: "OCAK 9 CUMARTESİ",
         title: "DAILY SCRIM",
-        dateStr: "20270109",
-        startHour: "180000",
-        endHour: "235900",
-        summary: "Glasgow Esports - Ocak 9 Cumartesi Turnuva Programı",
-        description: "Ocak 9 Cumartesi: 18:00 / 21:00 / 00:30 Daily Scrim",
+        calendarEvents: [
+            {
+                dateStr: "20270109",
+                startHour: "003000",
+                endHour: "023000",
+                summary: "Glasgow Esports - Daily Scrim (00:30)",
+                description: "Ocak 9 Cumartesi: 00:30 Daily Scrim"
+            },
+            {
+                dateStr: "20270109",
+                startHour: "180000",
+                endHour: "200000",
+                summary: "Glasgow Esports - Daily Scrim (18:00)",
+                description: "Ocak 9 Cumartesi: 18:00 Daily Scrim"
+            },
+            {
+                dateStr: "20270109",
+                startHour: "210000",
+                endHour: "230000",
+                summary: "Glasgow Esports - Daily Scrim (21:00)",
+                description: "Ocak 9 Cumartesi: 21:00 Daily Scrim"
+            }
+        ],
         blocks: [
-            { subhead: "Daily Scrim", lines: ["<strong>Turnuva Saatleri:</strong> 18:00 / 21:00 / 00:30"] }
+            { subhead: "Daily Scrim", lines: ["<strong>Turnuva Saatleri:</strong> 00:30/18:00/21:00"] }
         ]
     },
     {
         dayLabel: "OCAK 10 PAZAR",
-        title: "DAILY SCRIM",
-        dateStr: "20270110",
-        startHour: "180000",
-        endHour: "235900",
-        summary: "Glasgow Esports - Ocak 10 Pazar Turnuva Programı",
-        description: "Ocak 10 Pazar: 18:00 / 21:00 / 00:30 Daily Scrim",
+        title: "DAILY SCRIM · NVL ORGANİZASYON",
+        calendarEvents: [
+            {
+                dateStr: "20270110",
+                startHour: "003000",
+                endHour: "023000",
+                summary: "Glasgow Esports - Daily Scrim (00:30)",
+                description: "Ocak 10 Pazar: 00:30 Daily Scrim"
+            },
+            {
+                dateStr: "20270110",
+                startHour: "180000",
+                endHour: "200000",
+                summary: "Glasgow Esports - Daily Scrim (18:00)",
+                description: "Ocak 10 Pazar: 18:00 Daily Scrim"
+            },
+            {
+                dateStr: "20270110",
+                startHour: "210000",
+                endHour: "230000",
+                summary: "Glasgow Esports - NVL ORGANİZASYON 21:00 Event (Yayınlı)",
+                description: "Ocak 10 Pazar: NVL ORGANİZASYON 21:00 Event (Yayınlı)"
+            }
+        ],
         blocks: [
-            { subhead: "Daily Scrim", lines: ["<strong>Turnuva Saatleri:</strong> 18:00 / 21:00 / 00:30"] }
+            { subhead: "Daily Scrim", lines: ["<strong>Turnuva Saatleri:</strong> 00:30/18:00"] },
+            {
+                subhead: "NVL ORGANİZASYON",
+                lines: ["<strong>Turnuva Saati:</strong> 21:00 Event <a href=\"" + STREAM_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"live-tag\">Yayınlı</a>"]
+            }
         ]
     }
 ];
 
-var rafflePlatformMeta = {
-    tiktok: {
-        name: "TikTok",
-        tag: "TIKTOK · 5.000 TAKİPÇİ ÇEKİLİŞİ",
-        handle: "@glasgowesports",
-        url: "https://www.tiktok.com/@glasgowesports",
-        urlLabel: "TikTok Hesabına Git ↗",
-        inputLabel: "TikTok Kullanıcı Adı",
-        inputPlaceholder: "Örn: @kullaniciadin",
-        prizeBadge: "UC",
-        prizeSummary: "PUBG Mobile UC Ödüllü Çekiliş",
-        prizes: [
-            { rank: "1. KAZANAN", reward: "660 UC" },
-            { rank: "2. KAZANAN", reward: "325 UC" },
-            { rank: "3. KAZANAN", reward: "120 UC" }
+/* SIRALAMA PUAN TABLOSU */
+function getPlacementPointsByRank(rankNumber) {
+    var r = parseInt(rankNumber, 10);
+    if (isNaN(r) || r <= 0) return 0;
+    if (r === 1) return 10;
+    if (r === 2) return 6;
+    if (r === 3) return 5;
+    if (r === 4) return 4;
+    if (r === 5) return 3;
+    if (r === 6) return 2;
+    if (r === 7) return 1;
+    if (r === 8) return 1;
+    return 0;
+}
+
+/* KATILDIĞIMIZ TURNUVALAR */
+var pastTournamentsData = [
+    {
+        dateText: "02/01/2027",
+        title: "LA FAMİLİA NİGHT DAİLY SCRİM",
+        timeText: "00:30",
+        overallRank: "11",
+        matches: [
+            {
+                matchIndex: 1,
+                matchNumberLabel: "1. Maç",
+                mapName: "Erangel",
+                rank: 7,
+                isWWCD: false,
+                image: "",
+                caption: "LİVE BULUNMAMAKTADIR",
+                players: [
+                    { role: "IGL", name: "ShawlesMVP", kills: 0 },
+                    { role: "Fragger", name: "REGBrezka", kills: 1 },
+                    { role: "Fragger", name: "SLOIRA", kills: 0 },
+                    { role: "Support", name: "gGowWoexXL", kills: 0 }
+                ]
+            },
+            {
+                matchIndex: 2,
+                matchNumberLabel: "2. Maç",
+                mapName: "Miramar",
+                rank: 16,
+                isWWCD: false,
+                image: "",
+                caption: "LİVE BULUNMAMAKTADIR",
+                players: [
+                    { role: "IGL", name: "ShawlesMVP", kills: 0 },
+                    { role: "Fragger", name: "REGBrezka", kills: 0 },
+                    { role: "Fragger", name: "SLOIRA", kills: 0 },
+                    { role: "Support", name: "gGowWoexXL", kills: 0 }
+                ]
+            },
+            {
+                matchIndex: 3,
+                matchNumberLabel: "3. Maç",
+                mapName: "Rondo",
+                rank: 3,
+                isWWCD: false,
+                image: "",
+                caption: "LİVE BULUNMAMAKTADIR",
+                players: [
+                    { role: "IGL", name: "ShawlesMVP", kills: 5 },
+                    { role: "Fragger", name: "REGBrezka", kills: 2 },
+                    { role: "Fragger", name: "SLOIRA", kills: 0 },
+                    { role: "Support", name: "gGowWoexXL", kills: 0 }
+                ]
+            }
         ],
-        conditions: [
-            "Glasgow Esports TikTok hesabını (@glasgowesports) takip etmek.",
-            "TikTok hesabımız 5.000 takipçiye ulaştığında çekiliş aktif hale gelecektir.",
-            "Formda doğru PUBG Mobile Nickname, PUBG Mobile ID ve TikTok kullanıcı adını girmek."
-        ]
-    },
+        result: {
+            title: "Result",
+            image: "010200r.png",
+            caption: "Result Tablosu"
+        }
+    }
+];
+
+function computeTournamentStats(tour) {
+    var matches = Array.isArray(tour && tour.matches) ? tour.matches : [];
+    var totalPlacementPoints = 0;
+    var totalKillPoints = 0;
+    var wwcdCount = 0;
+    var playerTotalsMap = {};
+    var playerOrder = [];
+
+    var computedMatches = [];
+    for (var i = 0; i < matches.length; i++) {
+        var m = matches[i] || {};
+        var rankNum = parseInt(m.rank, 10) || 0;
+        var matchPlacementPts = getPlacementPointsByRank(rankNum);
+        var matchKillPts = 0;
+        var mPlayers = Array.isArray(m.players) ? m.players : [];
+
+        for (var p = 0; p < mPlayers.length; p++) {
+            var pl = mPlayers[p] || {};
+            var kNum = parseInt(pl.kills, 10) || 0;
+            matchKillPts += kNum;
+
+            var roleStr = String(pl.role || "");
+            var nameStr = String(pl.name || "");
+            var key = roleStr + "|" + nameStr;
+            if (!playerTotalsMap[key]) {
+                playerTotalsMap[key] = {
+                    role: roleStr,
+                    name: nameStr,
+                    kills: 0
+                };
+                playerOrder.push(key);
+            }
+            playerTotalsMap[key].kills += kNum;
+        }
+
+        totalPlacementPoints += matchPlacementPts;
+        totalKillPoints += matchKillPts;
+        if (rankNum === 1 || m.isWWCD) {
+            wwcdCount += 1;
+        }
+
+        computedMatches.push({
+            matchIndex: m.matchIndex || (i + 1),
+            matchNumberLabel: m.matchNumberLabel || ((i + 1) + ". Maç"),
+            mapName: m.mapName || "",
+            rank: rankNum,
+            image: m.image || "",
+            caption: m.caption || "",
+            players: mPlayers.map(function (item) {
+                return {
+                    role: String((item && item.role) || ""),
+                    name: String((item && item.name) || ""),
+                    kills: parseInt((item && item.kills), 10) || 0
+                };
+            }),
+            matchPlacementPoints: matchPlacementPts,
+            matchKillPoints: matchKillPts,
+            cumulativePlacementPoints: totalPlacementPoints,
+            cumulativeKillPoints: totalKillPoints
+        });
+    }
+
+    var totalPlayersKills = [];
+    for (var o = 0; o < playerOrder.length; o++) {
+        totalPlayersKills.push(playerTotalsMap[playerOrder[o]]);
+    }
+
+    return {
+        matches: computedMatches,
+        wwcd: wwcdCount,
+        totalPlacementPoints: totalPlacementPoints,
+        totalKillPoints: totalKillPoints,
+        totalPlayersKills: totalPlayersKills
+    };
+}
+
+var activeLiveResultTournamentIdx = null;
+var activeLiveResultTabIdx = 0;
+
+var rafflePlatformMeta = {
     instagram: {
         name: "Instagram",
-        tag: "INSTAGRAM · 5.000 TAKİPÇİ ÇEKİLİŞİ",
+        collection: "cekilis_instagram",
+        tag: "INSTAGRAM · 5000 TAKİPÇİ ÖZEL ÇEKİLİŞİ",
         handle: "@glasgowesports",
         url: "https://www.instagram.com/glasgowesports",
         urlLabel: "Instagram Hesabına Git ↗",
         inputLabel: "Instagram Kullanıcı Adı",
-        inputPlaceholder: "Örn: @kullaniciadin",
+        inputPlaceholder: "Instagram Kullanıcı Adı",
         prizeBadge: "₺ KOD",
-        prizeSummary: "Google Play Kod Ödüllü Çekiliş",
+        prizeSummary: "Instagram Play Kod Çekilişi",
+        resultPlatformNote: "Instagram Play Kod çekilişi sonuçları Instagram hesabımızdan (@glasgowesports) açıklanacaktır.",
         prizes: [
-            { rank: "1. KAZANAN", reward: "490₺ Play Kod" },
-            { rank: "2. KAZANAN", reward: "250₺ Play Kod" },
-            { rank: "3. KAZANAN", reward: "100₺ Play Kod" }
-        ],
-        conditions: [
-            "Glasgow Esports Instagram hesabını (@glasgowesports) takip etmek.",
-            "Instagram hesabımız 5.000 takipçiye ulaştığında çekiliş aktif hale gelecektir.",
-            "Formda doğru PUBG Mobile Nickname, PUBG Mobile ID ve Instagram kullanıcı adını girmek."
+            { rank: "🥇 1. KAZANAN", reward: "490₺ Play Kod" },
+            { rank: "🥈 2. KAZANAN", reward: "250₺ Play Kod" },
+            { rank: "🥉 3. KAZANAN", reward: "100₺ Play Kod" }
+        ]
+    },
+    tiktok: {
+        name: "TikTok",
+        collection: "cekilis_tiktok",
+        tag: "TIKTOK · 5000 TAKİPÇİ ÖZEL ÇEKİLİŞİ",
+        handle: "@glasgowesports",
+        url: "https://www.tiktok.com/@glasgowesports",
+        urlLabel: "TikTok Hesabına Git ↗",
+        inputLabel: "TikTok Kullanıcı Adı",
+        inputPlaceholder: "TikTok Kullanıcı Adı",
+        prizeBadge: "UC",
+        prizeSummary: "TikTok PUBG Mobile UC Çekilişi",
+        resultPlatformNote: "TikTok UC çekilişi sonuçları TikTok hesabımızdan (@glasgowesports) açıklanacaktır.",
+        prizes: [
+            { rank: "🥇 1. KAZANAN", reward: "660 UC" },
+            { rank: "🥈 2. KAZANAN", reward: "325 UC" },
+            { rank: "🥉 3. KAZANAN", reward: "120 UC" }
         ]
     },
     youtube: {
         name: "YouTube",
-        tag: "YOUTUBE · 5.000 ABONE ÇEKİLİŞİ",
+        collection: "cekilis_youtube",
+        tag: "YOUTUBE · 5000 TAKİPÇİ ÖZEL ÇEKİLİŞİ",
         handle: "@glasgowesportss",
         url: "https://www.youtube.com/@glasgowesportss",
         urlLabel: "YouTube Kanalına Git ↗",
         inputLabel: "YouTube Kullanıcı Adı",
-        inputPlaceholder: "Örn: @kullaniciadin",
+        inputPlaceholder: "YouTube Kullanıcı Adı",
         prizeBadge: "UC",
-        prizeSummary: "PUBG Mobile UC Ödüllü Çekiliş",
+        prizeSummary: "YouTube PUBG Mobile UC Çekilişi",
+        resultPlatformNote: "YouTube UC çekilişi sonuçları TikTok hesabımızdan (@glasgowesports) açıklanacaktır.",
         prizes: [
-            { rank: "1. KAZANAN", reward: "660 UC" },
-            { rank: "2. KAZANAN", reward: "325 UC" },
-            { rank: "3. KAZANAN", reward: "120 UC" }
-        ],
-        conditions: [
-            "Glasgow Esports YouTube kanalına (@glasgowesportss) abone olmak.",
-            "YouTube kanalımız 5.000 aboneye ulaştığında çekiliş aktif hale gelecektir.",
-            "Formda doğru PUBG Mobile Nickname, PUBG Mobile ID ve YouTube kullanıcı adını girmek."
+            { rank: "🥇 1. KAZANAN", reward: "660 UC" },
+            { rank: "🥈 2. KAZANAN", reward: "325 UC" },
+            { rank: "🥉 3. KAZANAN", reward: "120 UC" }
         ]
     }
 };
@@ -2624,43 +3099,52 @@ var rafflePlatformMeta = {
 var activePlayerKey = null;
 var toastTimer = null;
 var currentApplyMode = "player";
-var activeRafflePlatform = "tiktok";
+var activeRafflePlatform = "instagram";
+var currentParticipants = [];
+var lastWinners = [];
+var lastReserves = [];
+var raffleStatusState = "waiting"; // "waiting" (5000 takipçi bekleniyor) | "active" (başladı) | "ended" (bitti)
 var adminUnlocked = false;
 var isDrawingRaffle = false;
-var raffleStore = loadRaffleStore();
-
-function loadRaffleStore() {
-    var defaultStore = {
-        tiktok: { status: "not_started", participants: [], winners: [], history: [] },
-        instagram: { status: "not_started", participants: [], winners: [], history: [] },
-        youtube: { status: "not_started", participants: [], winners: [], history: [] }
-    };
-    try {
-        var saved = localStorage.getItem("glasgow_raffle_store_v1");
-        if (!saved) return defaultStore;
-        var parsed = JSON.parse(saved);
-        return {
-            tiktok: Object.assign({}, defaultStore.tiktok, parsed.tiktok || {}),
-            instagram: Object.assign({}, defaultStore.instagram, parsed.instagram || {}),
-            youtube: Object.assign({}, defaultStore.youtube, parsed.youtube || {})
-        };
-    } catch (e) {
-        return defaultStore;
-    }
-}
-
-function saveRaffleStore() {
-    try {
-        localStorage.setItem("glasgow_raffle_store_v1", JSON.stringify(raffleStore));
-    } catch (e) {}
-}
 
 function escapeHtml(str) {
-    return String(str || "")
+    return String(str == null ? "" : str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function buildScheduleCardElement(item) {
+    var card = document.createElement("div");
+    card.className = "card info-card";
+
+    var blocksHtml = "";
+    for (var b = 0; b < item.blocks.length; b++) {
+        var blk = item.blocks[b];
+        if (blk.middleDividerText) {
+            blocksHtml +=
+                '<div class="middle-condition-divider">' +
+                    '<span class="middle-condition-pill">' + escapeHtml(blk.middleDividerText) + '</span>' +
+                '</div>';
+            blocksHtml += '<div>';
+        } else {
+            blocksHtml += '<div class="tournament-block">';
+        }
+        blocksHtml += '<div class="tournament-subhead">' + blk.subhead + '</div>';
+        for (var l = 0; l < blk.lines.length; l++) {
+            blocksHtml += '<div>' + blk.lines[l] + '</div>';
+        }
+        blocksHtml += '</div>';
+    }
+
+    card.innerHTML =
+        '<span class="card-tag">' + item.dayLabel + '</span>' +
+        '<h3>' + item.title + '</h3>' +
+        '<div class="tournament-details">' + blocksHtml + '</div>';
+
+    return card;
 }
 
 function renderScheduleCards() {
@@ -2669,405 +3153,607 @@ function renderScheduleCards() {
     grid.innerHTML = "";
 
     for (var i = 0; i < scheduleData.length; i++) {
-        var item = scheduleData[i];
-        var card = document.createElement("div");
-        card.className = "card info-card";
-
-        var blocksHtml = "";
-        for (var b = 0; b < item.blocks.length; b++) {
-            var blk = item.blocks[b];
-            blocksHtml += '<div class="tournament-block">';
-            blocksHtml += '<div class="tournament-subhead">' + blk.subhead + '</div>';
-            for (var l = 0; l < blk.lines.length; l++) {
-                blocksHtml += '<div>' + blk.lines[l] + '</div>';
-            }
-            blocksHtml += '</div>';
-        }
-
-        card.innerHTML =
-            '<span class="card-tag">' + item.dayLabel + '</span>' +
-            '<h3>' + item.title + '</h3>' +
-            '<div class="tournament-details">' + blocksHtml + '</div>' +
-            '<span class="badge-upcoming">KATILACAĞIMIZ TURNUVALAR</span>' +
-            '<div class="calendar-actions">' +
-                '<button type="button" class="cal-btn" onclick="addToAppleCalendar(' + i + ')">iPhone Takvime Ekle</button>' +
-                '<button type="button" class="cal-btn android" onclick="addToGoogleCalendar(' + i + ')">Android Takvime Ekle</button>' +
-            '</div>';
-
-        grid.appendChild(card);
+        grid.appendChild(buildScheduleCardElement(scheduleData[i]));
     }
 }
 
-function addToAppleCalendar(index) {
-    var item = scheduleData[index];
-    if (!item) return;
+function renderPastTournamentsCards() {
+    var grid = document.getElementById("pastTournamentsGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
 
-    var icsLines = [
+    if (!pastTournamentsData.length) {
+        grid.innerHTML = '<div class="card info-card"><span class="card-tag">TURNUVA KAYITLARI</span><h3>Henüz Turnuva Eklenmedi</h3><p>Yeni katıldığımız turnuvalar eklendikçe burada listelenecek.</p></div>';
+        return;
+    }
+
+    for (var i = 0; i < pastTournamentsData.length; i++) {
+        var item = pastTournamentsData[i];
+        var wrapper = document.createElement("div");
+        wrapper.className = "tournament-card-wrapper";
+
+        var card = document.createElement("div");
+        card.className = "card info-card";
+
+        var inlineBoxHtml = "";
+        if (activeLiveResultTournamentIdx === i) {
+            inlineBoxHtml = buildLiveResultInlineHtml(item, i);
+        }
+
+        card.innerHTML =
+            '<span class="card-tag">' + escapeHtml(item.dateText) + '</span>' +
+            '<h3>' + escapeHtml(item.title) + '</h3>' +
+            '<div class="past-meta-lines">' +
+                '<div><strong>Saat:</strong> ' + escapeHtml(item.timeText) + '</div>' +
+                '<div><strong>Genel Sıralama:</strong> ' + escapeHtml(item.overallRank) + '</div>' +
+            '</div>' +
+            '<div class="calendar-actions">' +
+                '<button type="button" class="cal-btn" data-tour-toggle="' + i + '">LİVE/RESULT GÖR</button>' +
+            '</div>' +
+            inlineBoxHtml;
+
+        wrapper.appendChild(card);
+        grid.appendChild(wrapper);
+    }
+
+    var toggleBtns = grid.querySelectorAll("[data-tour-toggle]");
+    for (var t = 0; t < toggleBtns.length; t++) {
+        toggleBtns[t].onclick = function () {
+            var idx = parseInt(this.getAttribute("data-tour-toggle"), 10);
+            toggleLiveResultView(idx);
+        };
+    }
+
+    var tabBtns = grid.querySelectorAll("[data-lr-tab]");
+    for (var b = 0; b < tabBtns.length; b++) {
+        tabBtns[b].onclick = function () {
+            var tabIdx = parseInt(this.getAttribute("data-lr-tab"), 10);
+            selectLiveResultTab(tabIdx);
+        };
+    }
+}
+
+function toggleLiveResultView(tournamentIdx) {
+    if (activeLiveResultTournamentIdx === tournamentIdx) {
+        activeLiveResultTournamentIdx = null;
+    } else {
+        activeLiveResultTournamentIdx = tournamentIdx;
+        activeLiveResultTabIdx = 0;
+    }
+    renderPastTournamentsCards();
+}
+
+function selectLiveResultTab(tabIdx) {
+    activeLiveResultTabIdx = tabIdx;
+    renderPastTournamentsCards();
+}
+
+function buildLiveResultInlineHtml(tour, tourIdx) {
+    var stats = computeTournamentStats(tour);
+    var tabItems = [];
+
+    for (var i = 0; i < stats.matches.length; i++) {
+        var mItem = stats.matches[i];
+        var tabTitle = mItem.matchNumberLabel + (mItem.mapName ? " • " + mItem.mapName : "");
+        tabItems.push({
+            kind: "match",
+            tabLabel: tabTitle,
+            headingLabel: tabTitle,
+            data: mItem
+        });
+    }
+
+    tabItems.push({
+        kind: "result",
+        tabLabel: "Result",
+        headingLabel: "Result",
+        data: tour.result || { image: "", caption: "" }
+    });
+
+    if (activeLiveResultTabIdx < 0 || activeLiveResultTabIdx >= tabItems.length) {
+        activeLiveResultTabIdx = 0;
+    }
+
+    var currentTab = tabItems[activeLiveResultTabIdx];
+
+    var tabsHtml = "";
+    for (var t = 0; t < tabItems.length; t++) {
+        var isAct = t === activeLiveResultTabIdx ? " active" : "";
+        tabsHtml +=
+            '<button type="button" class="lr-match-btn' + isAct + '" data-lr-tab="' + t + '">' +
+                escapeHtml(tabItems[t].tabLabel) +
+            '</button>';
+    }
+
+    var bodyHtml = "";
+
+    if (currentTab.kind === "match") {
+        var md = currentTab.data;
+        var shotHtml = "";
+        if (md.image) {
+            shotHtml =
+                '<div class="lr-shot-box">' +
+                    '<img src="' + escapeHtml(md.image) + '" alt="' + escapeHtml(currentTab.headingLabel) + '" onerror="this.style.display=\'none\'">' +
+                    (md.caption ? '<div class="lr-shot-caption">' + escapeHtml(md.caption) + '</div>' : '') +
+                '</div>';
+        } else if (md.caption) {
+            shotHtml =
+                '<div class="lr-shot-box">' +
+                    '<div class="lr-shot-caption">' + escapeHtml(md.caption) + '</div>' +
+                '</div>';
+        }
+
+        var playersLinesHtml = "";
+        for (var p = 0; p < md.players.length; p++) {
+            var pl = md.players[p];
+            playersLinesHtml +=
+                '<div class="lr-player-line">' +
+                    '<span><strong>' + escapeHtml(pl.role) + ' • ' + escapeHtml(pl.name) + '</strong></span>' +
+                    '<span>' + escapeHtml(String(pl.kills)) + ' Kill</span>' +
+                '</div>';
+        }
+
+        var n = md.matchIndex;
+        var summaryBoxHtml =
+            '<div class="lr-summary-box">' +
+                '<div class="lr-summary-row"><span>' + escapeHtml(String(n)) + '. Maç Sıralama</span><strong>#' + escapeHtml(String(md.rank)) + '</strong></div>' +
+                '<div class="lr-summary-row"><span>' + escapeHtml(String(n)) + '. Maç Sıralama Puanı</span><strong>' + escapeHtml(String(md.matchPlacementPoints)) + '</strong></div>' +
+                '<div class="lr-summary-row"><span>' + escapeHtml(String(n)) + '. Maç Toplam Kill Puanı</span><strong>' + escapeHtml(String(md.matchKillPoints)) + '</strong></div>' +
+                '<div class="lr-summary-row"><span>Toplam Sıralama Puanı</span><strong>' + escapeHtml(String(md.cumulativePlacementPoints)) + '</strong></div>' +
+                '<div class="lr-summary-row"><span>Toplam Kill Puanı</span><strong>' + escapeHtml(String(md.cumulativeKillPoints)) + '</strong></div>' +
+            '</div>';
+
+        bodyHtml =
+            shotHtml +
+            '<div class="lr-players-box">' + playersLinesHtml + '</div>' +
+            summaryBoxHtml;
+    } else {
+        var rd = currentTab.data;
+        var resShotHtml = "";
+        if (rd.image) {
+            resShotHtml =
+                '<div class="lr-shot-box">' +
+                    '<img src="' + escapeHtml(rd.image) + '" alt="Result" onerror="this.style.display=\'none\'">' +
+                    (rd.caption ? '<div class="lr-shot-caption">' + escapeHtml(rd.caption) + '</div>' : '') +
+                '</div>';
+        } else if (rd.caption) {
+            resShotHtml =
+                '<div class="lr-shot-box">' +
+                    '<div class="lr-shot-caption">' + escapeHtml(rd.caption) + '</div>' +
+                '</div>';
+        }
+
+        var resPlayersHtml = "";
+        for (var rp = 0; rp < stats.totalPlayersKills.length; rp++) {
+            var rpl = stats.totalPlayersKills[rp];
+            resPlayersHtml +=
+                '<div class="lr-player-line">' +
+                    '<span><strong>' + escapeHtml(rpl.role) + ' • ' + escapeHtml(rpl.name) + '</strong></span>' +
+                    '<span>' + escapeHtml(String(rpl.kills)) + ' Kill</span>' +
+                '</div>';
+        }
+
+        var resSummaryHtml =
+            '<div class="lr-summary-box">' +
+                '<div class="lr-summary-row"><span>WWCD</span><strong>' + escapeHtml(String(stats.wwcd)) + '</strong></div>' +
+                '<div class="lr-summary-row"><span>Toplam Sıralama Puanı</span><strong>' + escapeHtml(String(stats.totalPlacementPoints)) + '</strong></div>' +
+                '<div class="lr-summary-row"><span>Toplam Kill Puanı</span><strong>' + escapeHtml(String(stats.totalKillPoints)) + '</strong></div>' +
+            '</div>';
+
+        bodyHtml =
+            resShotHtml +
+            '<div class="lr-players-box">' + resPlayersHtml + '</div>' +
+            resSummaryHtml;
+    }
+
+    return (
+        '<div class="live-result-inline-box">' +
+            '<div class="live-result-header">' +
+                '<h4>' + escapeHtml(currentTab.headingLabel) + '</h4>' +
+                '<button type="button" class="btn btn-secondary" style="padding:5px 11px; font-size:11.5px;" data-tour-toggle="' + tourIdx + '">Kapat ✕</button>' +
+            '</div>' +
+            '<div class="live-result-tabs">' + tabsHtml + '</div>' +
+            bodyHtml +
+        '</div>'
+    );
+}
+
+/* HER ETKİNLİĞİ KENDİ TARİH VE SAATİYLE .ICS OLARAK OLUŞTURUR */
+function buildFullScheduleIcsContent() {
+    var events = [];
+    var uidCounter = 1;
+    for (var i = 0; i < scheduleData.length; i++) {
+        var dayItem = scheduleData[i];
+        var calList = Array.isArray(dayItem.calendarEvents) ? dayItem.calendarEvents : [];
+        for (var j = 0; j < calList.length; j++) {
+            var ev = calList[j];
+            events.push([
+                "BEGIN:VEVENT",
+                "UID:glasgow-" + ev.dateStr + "-" + ev.startHour + "-" + uidCounter + "@glasgowesports.gg",
+                "DTSTAMP:20270101T000000Z",
+                "DTSTART;TZID=Europe/Istanbul:" + ev.dateStr + "T" + ev.startHour,
+                "DTEND;TZID=Europe/Istanbul:" + ev.dateStr + "T" + ev.endHour,
+                "SUMMARY:" + ev.summary,
+                "DESCRIPTION:" + ev.description,
+                "END:VEVENT"
+            ].join("\r\n"));
+            uidCounter++;
+        }
+    }
+
+    return [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "PRODID:-//Glasgow Esports//Turnuva Takvimi//TR",
-        "BEGIN:VEVENT",
-        "UID:glasgow-" + item.dateStr + "-" + index + "@glasgowesports.gg",
-        "DTSTAMP:20270101T000000Z",
-        "DTSTART:" + item.dateStr + "T" + item.startHour,
-        "DTEND:" + item.dateStr + "T" + item.endHour,
-        "SUMMARY:" + item.summary,
-        "DESCRIPTION:" + item.description,
-        "END:VEVENT",
+        "CALSCALE:GREGORIAN",
+        events.join("\r\n"),
         "END:VCALENDAR"
     ].join("\r\n");
+}
 
-    var blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+function triggerIcsDownload(filename) {
+    var icsContent = buildFullScheduleIcsContent();
+    var blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var link = document.createElement("a");
     link.href = url;
-    link.download = "Glasgow-Esports-" + item.dateStr + ".ics";
+    link.download = filename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     setTimeout(function () {
         URL.revokeObjectURL(url);
     }, 1500);
-    showToast("iPhone / Apple Takvim dosyası indirildi");
 }
 
-function addToGoogleCalendar(index) {
-    var item = scheduleData[index];
-    if (!item) return;
-
-    var datesParam = item.dateStr + "T" + item.startHour + "/" + item.dateStr + "T" + item.endHour;
-    var gcalUrl =
-        "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-        "&text=" + encodeURIComponent(item.summary) +
-        "&dates=" + encodeURIComponent(datesParam) +
-        "&details=" + encodeURIComponent(item.description) +
-        "&ctz=Europe/Istanbul";
-
-    window.open(gcalUrl, "_blank");
-    showToast("Android / Google Takvim açılıyor");
+function downloadAllAppleCalendar() {
+    if (!scheduleData.length) return;
+    triggerIcsDownload("Glasgow-Esports-Turnuva-Takvimi.ics");
+    showToast("Tüm turnuva günleri tarihlerine göre iPhone takvimine indirildi");
 }
 
-function switchRafflePlatform(platformKey, clickedBtn) {
-    if (isDrawingRaffle) return;
-    activeRafflePlatform = platformKey;
-    var btns = document.querySelectorAll("#raffle .sub-tab-btn");
-    for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.toggle("active", btns[i] === clickedBtn);
-    }
-    renderRafflePlatformView();
+function openAllGoogleCalendar() {
+    if (!scheduleData.length) return;
+    triggerIcsDownload("Glasgow-Esports-Android-Takvim.ics");
+    showToast("Tüm turnuva günleri kendi tarihleriyle indirildi (Takvim ile aç)");
 }
 
+/* ÇEKİLİŞ EKRANI RENDER */
 function renderRafflePlatformView() {
     var container = document.getElementById("raffleDynamicContainer");
+    var labelEl = document.getElementById("activePlatformLabel");
     if (!container) return;
 
     var meta = rafflePlatformMeta[activeRafflePlatform];
-    var state = raffleStore[activeRafflePlatform];
-    if (!meta || !state) return;
+    if (!meta) return;
 
-    var statusLabel = "ÇEKİLİŞ HENÜZ BAŞLAMADI";
-    var statusDesc = meta.name + " hesabımız (" + meta.handle + ") 5.000 takipçiye ulaştığında çekiliş başlayacaktır. Şu an başlama ve son katılım tarihi bulunmamaktadır.";
+    if (labelEl) labelEl.textContent = meta.name;
 
-    if (state.status === "active") {
-        statusLabel = "ÇEKİLİŞ AKTİF";
-        statusDesc = meta.name + " 5.000 takipçi çekilişi aktif! Aşağıdaki katılım formunu doldurarak çekilişe katılabilirsin.";
-    } else if (state.status === "ended") {
-        statusLabel = "ÇEKİLİŞ TAMAMLANDI";
-        statusDesc = meta.name + " çekilişi tamamlandı. Kazananlar aşağıda listelenmiştir.";
+    var tabs = document.querySelectorAll("#raffle .sub-tab-btn[data-platform]");
+    for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.toggle("active", tabs[i].getAttribute("data-platform") === activeRafflePlatform);
+    }
+
+    var pillClass = "raffle-status-pill";
+    var pillText = "5000 TAKİPÇİ BEKLENİYOR";
+    var formDisabledAttr = " disabled";
+    var submitBtnLabel = "5000 Takipçi Olunca Başlayacak";
+
+    if (raffleStatusState === "active") {
+        pillClass = "raffle-status-pill active-live";
+        pillText = "ÇEKİLİŞ AKTİF · BAŞVURULAR AÇIK (14 GÜN)";
+        formDisabledAttr = "";
+        submitBtnLabel = meta.name + " Çekilişine Katıl";
+    } else if (raffleStatusState === "ended") {
+        pillClass = "raffle-status-pill ended";
+        pillText = "ÇEKİLİŞ SONA ERDİ";
+        formDisabledAttr = " disabled";
+        submitBtnLabel = "Başvurular Kapandı";
+    }
+
+    var rowsHtml = "";
+    if (!currentParticipants.length) {
+        rowsHtml = '<tr><td colspan="4">' + escapeHtml(meta.name) + ' için henüz başvuru yok.</td></tr>';
+    } else {
+        for (var p = 0; p < currentParticipants.length; p++) {
+            var item = currentParticipants[p];
+            rowsHtml +=
+                '<tr>' +
+                    '<td>' + (p + 1) + '</td>' +
+                    '<td>' + escapeHtml(item.nick || "") + '</td>' +
+                    '<td>' + escapeHtml(item.playerId || "") + '</td>' +
+                    '<td>' + escapeHtml(item.username || "") + '</td>' +
+                '</tr>';
+        }
     }
 
     var prizesHtml = "";
-    for (var i = 0; i < meta.prizes.length; i++) {
+    for (var pr = 0; pr < meta.prizes.length; pr++) {
         prizesHtml +=
             '<div class="prize-tier-row">' +
-                '<span class="prize-rank">' + meta.prizes[i].rank + '</span>' +
-                '<span class="prize-value">' + meta.prizes[i].reward + '</span>' +
+                '<span class="prize-rank">' + escapeHtml(meta.prizes[pr].rank) + '</span>' +
+                '<span class="prize-value">' + escapeHtml(meta.prizes[pr].reward) + '</span>' +
             '</div>';
-    }
-
-    var condHtml = "";
-    for (var c = 0; c < meta.conditions.length; c++) {
-        condHtml += '<li>' + escapeHtml(meta.conditions[c]) + '</li>';
     }
 
     var winnersHtml = "";
-    if (state.winners && state.winners.length > 0) {
-        for (var w = 0; w < state.winners.length; w++) {
-            var win = state.winners[w];
+    if (lastWinners.length) {
+        for (var w = 0; w < lastWinners.length; w++) {
+            var win = lastWinners[w];
             winnersHtml +=
                 '<div class="winner-item">' +
-                    '<div><strong>' + (w + 1) + '. KAZANAN:</strong> ' + escapeHtml(win.nickname) + '</div>' +
-                    '<div>ID: ' + escapeHtml(win.pubgId) + ' (' + escapeHtml(win.reward) + ')</div>' +
+                    '<div><strong>' + escapeHtml(win.rankLabel) + ':</strong> ' + escapeHtml(win.nick) + ' (@' + escapeHtml(win.username) + ')</div>' +
+                    '<div>ID: ' + escapeHtml(win.playerId) + ' · ' + escapeHtml(win.reward) + '</div>' +
                 '</div>';
         }
     } else {
-        winnersHtml = '<p style="color:var(--muted); margin-top:8px;">Henüz kazanan belirlenmedi.</p>';
+        winnersHtml = '<p style="color:var(--muted); margin-top:8px;">Henüz asıl kazanan belirlenmedi.</p>';
     }
 
-    var historyHtml = "";
-    if (state.history && state.history.length > 0) {
-        for (var h = 0; h < state.history.length; h++) {
-            historyHtml +=
-                '<div class="winner-item">' +
-                    '<div>' + escapeHtml(state.history[h].title) + '</div>' +
-                    '<div>' + escapeHtml(state.history[h].summary) + '</div>' +
+    var reservesHtml = "";
+    if (lastReserves.length) {
+        for (var r = 0; r < lastReserves.length; r++) {
+            var res = lastReserves[r];
+            reservesHtml +=
+                '<div class="winner-item reserve-item">' +
+                    '<div><strong>' + escapeHtml(res.rankLabel) + ':</strong> ' + escapeHtml(res.nick) + ' (@' + escapeHtml(res.username) + ')</div>' +
+                    '<div>ID: ' + escapeHtml(res.playerId) + '</div>' +
                 '</div>';
         }
     } else {
-        historyHtml = '<p style="color:var(--muted); margin-top:8px;">Henüz tamamlanmış çekiliş geçmişi bulunmuyor.</p>';
+        reservesHtml = '<p style="color:var(--muted); margin-top:8px;">Henüz yedek kazanan belirlenmedi.</p>';
     }
 
-    var adminSectionHtml = "";
-    if (!adminUnlocked) {
-        adminSectionHtml =
-            '<div class="admin-panel-box">' +
-                '<div class="admin-panel-header">' +
-                    '<div>' +
-                        '<span class="card-tag">YÖNETİCİ PANELİ</span>' +
-                        '<h3>Çekiliş Yönetimi &amp; Kazanan Belirleme</h3>' +
-                    '</div>' +
-                    '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-                        '<input type="password" id="raffleAdminPinInput" placeholder="Yönetici Şifresi" style="background:#0b0811; border:1px solid rgba(173,104,255,.35); border-radius:8px; padding:8px 12px; color:#fff;">' +
-                        '<button type="button" class="btn btn-primary" style="padding:8px 16px; font-size:13px;" onclick="unlockRaffleAdmin()">GİRİŞ</button>' +
-                    '</div>' +
-                '</div>' +
-            '</div>';
-    } else {
-        var participantsListHtml = "";
-        if (state.participants.length === 0) {
-            participantsListHtml = '<p style="color:var(--muted); margin-top:8px;">Kayıtlı katılımcı bulunmuyor.</p>';
-        } else {
-            for (var p = 0; p < state.participants.length; p++) {
-                var part = state.participants[p];
-                participantsListHtml +=
-                    '<div class="participant-item">' +
-                        '<div><strong>' + escapeHtml(part.nickname) + '</strong> · ID: ' + escapeHtml(part.pubgId) + ' · ' + escapeHtml(part.socialHandle) + '</div>' +
-                        '<button type="button" class="btn btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="removeRaffleParticipant(' + p + ')">Sil</button>' +
-                    '</div>';
-            }
-        }
-
-        adminSectionHtml =
-            '<div class="admin-panel-box">' +
-                '<div class="admin-panel-header">' +
-                    '<div>' +
-                        '<span class="card-tag">YÖNETİCİ PANELİ · AKTİF</span>' +
-                        '<h3>' + meta.name + ' Çekiliş Kontrolü</h3>' +
-                    '</div>' +
-                    '<button type="button" class="btn btn-secondary" style="padding:7px 14px; font-size:12px;" onclick="lockRaffleAdmin()">Kilitle</button>' +
-                '</div>' +
-                '<div class="admin-controls-body">' +
-                    '<div class="form-actions" style="margin-top:0; margin-bottom:14px;">' +
-                        '<button type="button" class="btn btn-primary" style="padding:9px 15px; font-size:13px;" onclick="setRaffleStatus(\'active\')">Çekilişi Başlat / Oluştur</button>' +
-                        '<button type="button" class="btn btn-secondary" style="padding:9px 15px; font-size:13px;" onclick="drawRaffleWinners()">1., 2. ve 3. Kazananı Belirle</button>' +
-                        '<button type="button" class="btn btn-secondary" style="padding:9px 15px; font-size:13px;" onclick="finishRaffleRound()">Çekilişi Bitir</button>' +
-                        '<button type="button" class="btn btn-secondary" style="padding:9px 15px; font-size:13px;" onclick="setRaffleStatus(\'not_started\')">Başlamadı Durumuna Al</button>' +
-                    '</div>' +
-                    '<div id="raffleAnimationStage" class="raffle-draw-stage" style="display:none;">' +
-                        '<div id="raffleDrawStatus" class="raffle-draw-status">ÇEKİLİŞ HAZIRLANIYOR...</div>' +
-                        '<div id="raffleReelBox" class="raffle-reel-box">---</div>' +
-                        '<div class="raffle-stage-slots">' +
-                            '<div id="raffleSlot3" class="raffle-slot-card">' +
-                                '<div class="raffle-slot-rank">3. KAZANAN</div>' +
-                                '<div class="raffle-slot-nick">Bekleniyor...</div>' +
-                                '<div class="raffle-slot-meta">-</div>' +
-                            '</div>' +
-                            '<div id="raffleSlot2" class="raffle-slot-card">' +
-                                '<div class="raffle-slot-rank">2. KAZANAN</div>' +
-                                '<div class="raffle-slot-nick">Bekleniyor...</div>' +
-                                '<div class="raffle-slot-meta">-</div>' +
-                            '</div>' +
-                            '<div id="raffleSlot1" class="raffle-slot-card">' +
-                                '<div class="raffle-slot-rank">1. KAZANAN</div>' +
-                                '<div class="raffle-slot-nick">Bekleniyor...</div>' +
-                                '<div class="raffle-slot-meta">-</div>' +
-                            '</div>' +
-                        '</div>' +
-                    '</div>' +
-                    '<h4 style="font-family:\'Orbitron\',sans-serif; font-size:13px; color:var(--purple2);">KATILIMCILAR (' + state.participants.length + ')</h4>' +
-                    '<div class="participant-list">' + participantsListHtml + '</div>' +
-                '</div>' +
+    var adminControlsHtml = "";
+    if (adminUnlocked) {
+        adminControlsHtml =
+            '<div class="form-actions" style="margin-top:14px;">' +
+                '<button type="button" id="startRaffleBtn" class="btn btn-success" onclick="handleFirestoreStartRaffle()">Çekilişi Başlat</button>' +
+                '<button type="button" id="drawBtn" class="btn btn-primary" onclick="handleFirestoreDraw()">1/2/3 ve Yedekleri Belirle</button>' +
+                '<button type="button" id="endRaffleBtn" class="btn btn-warning" onclick="handleFirestoreEndRaffle()">Çekilişi Bitir</button>' +
+                '<button type="button" id="clearBtn" class="btn btn-danger" onclick="handleFirestoreClear()">Çekilişi Temizle</button>' +
             '</div>';
     }
 
     container.innerHTML =
         '<div class="cards-grid">' +
             '<div class="card info-card">' +
-                '<span class="card-tag">' + meta.tag + '</span>' +
-                '<div class="raffle-status-pill">' + statusLabel + '</div>' +
-                '<h3>' + meta.name + ' 5.000 Takipçi Çekilişi</h3>' +
-                '<p>' + escapeHtml(statusDesc) + '</p>' +
-                '<div class="prize-visual-box">' +
-                    '<div class="prize-visual-badge">' + meta.prizeBadge + '</div>' +
-                    '<div>' +
-                        '<strong style="display:block; font-family:\'Orbitron\',sans-serif; font-size:13.5px;">' + meta.prizeSummary + '</strong>' +
-                        '<span style="color:var(--muted); font-size:14px;">3 Kişiye Özel Ödül Dağılımı</span>' +
+                '<span class="card-tag">' + escapeHtml(meta.tag) + '</span>' +
+                '<div class="' + pillClass + '">' + pillText + '</div>' +
+                '<h3>' + escapeHtml(meta.name) + ' Başvuru Formu</h3>' +
+                '<p>Başvuru sırasında PUBG Mobile ID ve ' + escapeHtml(meta.name) + ' hesap kullanıcı adın istenir. Başvurular yalnızca resmî Glasgow Esports web sitesi üzerinden alınır.</p>' +
+                '<form id="raffleForm" style="margin-top:12px;" onsubmit="handleFirestoreRaffleSubmit(event)">' +
+                    '<div class="form-grid">' +
+                        '<div class="form-group">' +
+                            '<label for="nick">PUBG Mobile Nick</label>' +
+                            '<input type="text" id="nick" placeholder="Oyun içi Nick"' + formDisabledAttr + ' required>' +
+                        '</div>' +
+                        '<div class="form-group">' +
+                            '<label for="playerId">PUBG Mobile ID</label>' +
+                            '<input type="text" id="playerId" placeholder="PUBG Mobile ID"' + formDisabledAttr + ' required>' +
+                        '</div>' +
+                        '<div class="form-group full">' +
+                            '<label for="username">' + escapeHtml(meta.inputLabel) + '</label>' +
+                            '<input type="text" id="username" placeholder="' + escapeHtml(meta.inputPlaceholder) + '"' + formDisabledAttr + ' required>' +
+                        '</div>' +
                     '</div>' +
-                '</div>' +
-                '<div class="prize-tiers">' + prizesHtml + '</div>' +
-                '<div style="margin-top:14px;">' +
-                    '<a href="' + meta.url + '" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; font-size:14px;">' + meta.urlLabel + '</a>' +
-                '</div>' +
+                    '<div class="form-actions">' +
+                        '<button type="submit" id="submitBtn" class="btn btn-primary"' + formDisabledAttr + '>' + escapeHtml(submitBtnLabel) + '</button>' +
+                        '<a href="' + escapeHtml(meta.url) + '" target="_blank" rel="noopener" class="btn btn-secondary">' + escapeHtml(meta.urlLabel) + '</a>' +
+                    '</div>' +
+                '</form>' +
+                '<div class="form-notice" id="formStatus" hidden></div>' +
             '</div>' +
 
             '<div class="card info-card">' +
-                '<span class="card-tag">KATILIM ŞARTLARI &amp; DURUM</span>' +
-                '<h3>Katılım Bilgileri</h3>' +
-                '<ul class="raffle-conditions-list">' + condHtml + '</ul>' +
-                '<div class="raffle-stat-bar">' +
-                    '<span>Güncel Katılımcı Sayısı</span>' +
-                    '<strong>' + state.participants.length + ' Kişi</strong>' +
+                '<span class="card-tag">ÖDÜLLER &amp; ÇEKİLİŞ DETAYLARI</span>' +
+                '<h3>' + escapeHtml(meta.name) + ' Ödül Dağılımı</h3>' +
+                '<div class="prize-visual-box">' +
+                    '<div class="prize-visual-badge">' + escapeHtml(meta.prizeBadge) + '</div>' +
+                    '<div>' +
+                        '<strong style="display:block; font-family:\'Orbitron\',sans-serif; font-size:13.5px;">' + escapeHtml(meta.prizeSummary) + '</strong>' +
+                        '<span style="color:var(--muted); font-size:14px;">Canlı Katılımcı: <strong id="count" style="color:var(--purple2);">' + currentParticipants.length + '</strong></span>' +
+                    '</div>' +
                 '</div>' +
-                '<div class="raffle-stat-bar">' +
-                    '<span>Çekiliş Durumu</span>' +
-                    '<strong>' + (state.status === "active" ? "AKTİF" : (state.status === "ended" ? "BİTTİ" : "BAŞLAMADI")) + '</strong>' +
-                '</div>' +
+                '<div class="prize-tiers">' + prizesHtml + '</div>' +
+                '<ul class="raffle-rules-list">' +
+                    '<li>📌 Çekilişimiz <strong>5000 takipçiye</strong> ulaştığımızda başlayacaktır ve başlangıç hakkında ayrıca gönderi paylaşılacaktır.</li>' +
+                    '<li>⏳ Başlangıç gönderisinin ardından başvurular <strong>14 gün (2 hafta)</strong> boyunca devam edecek, sonunda kazananlar açıklanacaktır.</li>' +
+                    '<li>📢 ' + escapeHtml(meta.resultPlatformNote) + '</li>' +
+                    '<li>🔥 <strong>3 Platform, 3 Ayrı Çekiliş!</strong> Toplamda <strong>9 kazanan</strong> belirlenecektir.</li>' +
+                '</ul>' +
             '</div>' +
-        '</div>' +
-
-        '<div class="raffle-section-block">' +
-            '<form class="application-form" id="raffleJoinForm" onsubmit="handleRaffleSubmit(event)">' +
-                '<span class="card-tag">KATILIM SİSTEMİ · ' + meta.name.toUpperCase() + '</span>' +
-                '<h3 style="font-family:\'Orbitron\',sans-serif; font-size:16px; margin-bottom:12px;">' + meta.name + ' Çekiliş Katılım Formu</h3>' +
-                '<div class="form-grid">' +
-                    '<div class="form-group">' +
-                        '<label for="rfNickname">Nickname</label>' +
-                        '<input id="rfNickname" type="text" maxlength="40" placeholder="PUBG Mobile Nickname" required>' +
-                    '</div>' +
-                    '<div class="form-group">' +
-                        '<label for="rfPubgId">PUBG Mobile ID</label>' +
-                        '<input id="rfPubgId" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="Oyuncu ID" required>' +
-                    '</div>' +
-                    '<div class="form-group full">' +
-                        '<label for="rfSocialHandle">' + meta.inputLabel + '</label>' +
-                        '<input id="rfSocialHandle" type="text" maxlength="60" placeholder="' + meta.inputPlaceholder + '" required>' +
-                    '</div>' +
-                    '<div class="form-group full">' +
-                        '<label class="checkbox-row">' +
-                            '<input id="rfTermsCheck" type="checkbox" required>' +
-                            '<span>Katılım şartlarını okudum ve ' + meta.handle + ' hesabını takip ettiğimi onaylıyorum.</span>' +
-                        '</label>' +
-                    '</div>' +
-                '</div>' +
-                '<div class="form-notice" id="raffleFormNotice" hidden></div>' +
-                '<div class="form-actions">' +
-                    '<button type="submit" class="btn btn-primary">' + (state.status === "active" ? "ÇEKİLİŞE KATIL" : "ÖN KAYIT / KATILIM GÖNDER") + '</button>' +
-                '</div>' +
-            '</form>' +
         '</div>' +
 
         '<div class="cards-grid raffle-section-block">' +
             '<div class="card info-card">' +
-                '<span class="card-tag">SONUÇLAR · KAZANANLAR</span>' +
-                '<h3>' + meta.name + ' Kazananların Listesi</h3>' +
+                '<span class="card-tag">ASIL KAZANANLAR (1 / 2 / 3)</span>' +
+                '<h3>' + escapeHtml(meta.name) + ' Kazananları</h3>' +
                 '<div class="winner-list">' + winnersHtml + '</div>' +
             '</div>' +
             '<div class="card info-card">' +
-                '<span class="card-tag">ÇEKİLİŞ GEÇMİŞİ</span>' +
-                '<h3>Geçmiş Çekiliş Kayıtları</h3>' +
-                '<div class="winner-list">' + historyHtml + '</div>' +
+                '<span class="card-tag">YEDEK KAZANANLAR (1 / 2 / 3)</span>' +
+                '<h3>' + escapeHtml(meta.name) + ' Yedek Listesi</h3>' +
+                '<div class="winner-list">' + reservesHtml + '</div>' +
             '</div>' +
         '</div>' +
 
-        adminSectionHtml;
+        '<div class="card info-card raffle-section-block">' +
+            '<span class="card-tag">CANLI KATILIM LİSTESİ</span>' +
+            '<h3>' + escapeHtml(meta.name) + ' Katılımcıları (' + currentParticipants.length + ')</h3>' +
+            '<div style="overflow-x:auto;">' +
+                '<table class="raffle-table">' +
+                    '<thead>' +
+                        '<tr>' +
+                            '<th>#</th>' +
+                            '<th>Nick</th>' +
+                            '<th>PUBG Mobile ID</th>' +
+                            '<th>Kullanıcı Adı</th>' +
+                        '</tr>' +
+                    '</thead>' +
+                    '<tbody id="participantsBody">' + rowsHtml + '</tbody>' +
+                '</table>' +
+            '</div>' +
+        '</div>' +
+
+        '<div class="admin-panel-box">' +
+            '<span class="card-tag">YÖNETİCİ PANELİ</span>' +
+            '<h3>' + escapeHtml(meta.name) + ' Yönetici &amp; Çekiliş Paneli</h3>' +
+            '<p style="color:var(--muted); font-size:14px; margin:6px 0 10px;">Yönetici işlemlerini (Çekilişi Başlat, 1/2/3 ve Yedekleri Belirle, Çekilişi Bitir, Çekilişi Temizle) görmek için şifreyi girip doğrulayın.</p>' +
+            '<div class="admin-pass-row">' +
+                '<input type="password" id="adminPass" placeholder="Yönetici Şifresi" onkeydown="if(event.key===\'Enter\'){event.preventDefault(); unlockRaffleAdminPanel();}" style="width:240px; max-width:100%; background:#0b0811; border:1px solid rgba(173,104,255,.35); border-radius:8px; padding:10px 12px; color:#fff;">' +
+                '<button type="button" class="btn btn-secondary" style="padding:10px 18px; font-size:14px;" onclick="unlockRaffleAdminPanel()">Şifreyi Onayla</button>' +
+            '</div>' +
+            adminControlsHtml +
+            '<div class="form-notice" id="adminStatus" hidden></div>' +
+            '<div id="raffleAnimationStage" class="raffle-draw-stage" style="display:none;">' +
+                '<div id="raffleDrawStatus" class="raffle-draw-status">ÇEKİLİŞ HAZIRLANIYOR...</div>' +
+                '<div id="raffleReelBox" class="raffle-reel-box">---</div>' +
+                '<div class="raffle-stage-slots">' +
+                    '<div id="raffleSlot3" class="raffle-slot-card">' +
+                        '<div class="raffle-slot-rank">3. KAZANAN</div>' +
+                        '<div class="raffle-slot-nick">Bekleniyor...</div>' +
+                        '<div class="raffle-slot-meta">-</div>' +
+                    '</div>' +
+                    '<div id="raffleSlot2" class="raffle-slot-card">' +
+                        '<div class="raffle-slot-rank">2. KAZANAN</div>' +
+                        '<div class="raffle-slot-nick">Bekleniyor...</div>' +
+                        '<div class="raffle-slot-meta">-</div>' +
+                    '</div>' +
+                    '<div id="raffleSlot1" class="raffle-slot-card">' +
+                        '<div class="raffle-slot-rank">1. KAZANAN</div>' +
+                        '<div class="raffle-slot-nick">Bekleniyor...</div>' +
+                        '<div class="raffle-slot-meta">-</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="raffle-reserve-slots">' +
+                    '<div id="raffleResSlot1" class="raffle-slot-card reserve-slot">' +
+                        '<div class="raffle-slot-rank">1. YEDEK</div>' +
+                        '<div class="raffle-slot-nick">Bekleniyor...</div>' +
+                        '<div class="raffle-slot-meta">-</div>' +
+                    '</div>' +
+                    '<div id="raffleResSlot2" class="raffle-slot-card reserve-slot">' +
+                        '<div class="raffle-slot-rank">2. YEDEK</div>' +
+                        '<div class="raffle-slot-nick">Bekleniyor...</div>' +
+                        '<div class="raffle-slot-meta">-</div>' +
+                    '</div>' +
+                    '<div id="raffleResSlot3" class="raffle-slot-card reserve-slot">' +
+                        '<div class="raffle-slot-rank">3. YEDEK</div>' +
+                        '<div class="raffle-slot-nick">Bekleniyor...</div>' +
+                        '<div class="raffle-slot-meta">-</div>' +
+                    '</div>' +
+                '</div>' +
+            '</div>' +
+        '</div>';
 }
 
-function handleRaffleSubmit(event) {
-    event.preventDefault();
-    var nickEl = document.getElementById("rfNickname");
-    var idEl = document.getElementById("rfPubgId");
-    var socialEl = document.getElementById("rfSocialHandle");
-    var termsEl = document.getElementById("rfTermsCheck");
-    var noticeEl = document.getElementById("raffleFormNotice");
-
-    var nickname = nickEl ? nickEl.value.trim() : "";
-    var pubgId = idEl ? idEl.value.trim() : "";
-    var socialHandle = socialEl ? socialEl.value.trim() : "";
-
-    if (!nickname || !pubgId || !socialHandle || !(termsEl && termsEl.checked)) {
-        showNotice(noticeEl, "Lütfen tüm alanları doldur ve katılım şartlarını onayla.", "error");
-        return;
-    }
-
-    var state = raffleStore[activeRafflePlatform];
-    if (state.status === "not_started") {
-        showNotice(
-            noticeEl,
-            "Çekiliş henüz başlamadı. " + rafflePlatformMeta[activeRafflePlatform].name +
-            " hesabımız 5.000 takipçiye ulaştığında aktif olacaktır.",
-            "error"
-        );
-        return;
-    }
-    if (state.status === "ended") {
-        showNotice(noticeEl, "Bu çekiliş tamamlanmıştır.", "error");
-        return;
-    }
-
-    for (var i = 0; i < state.participants.length; i++) {
-        if (state.participants[i].pubgId === pubgId) {
-            showNotice(noticeEl, "Bu PUBG Mobile ID ile zaten katılım yapılmış.", "error");
-            return;
+function unlockRaffleAdminPanel() {
+    var passInput = document.getElementById("adminPass");
+    var adminStatus = document.getElementById("adminStatus");
+    if (!passInput || passInput.value !== ADMIN_PIN) {
+        adminUnlocked = false;
+        if (adminStatus) {
+            adminStatus.textContent = "Hatalı yönetici şifresi!";
+            adminStatus.className = "form-notice error";
+            adminStatus.hidden = false;
         }
-    }
-
-    state.participants.push({
-        nickname: nickname,
-        pubgId: pubgId,
-        socialHandle: socialHandle
-    });
-    saveRaffleStore();
-    renderRafflePlatformView();
-    showToast("Çekiliş katılımın kaydedildi");
-}
-
-function unlockRaffleAdmin() {
-    var pinInput = document.getElementById("raffleAdminPinInput");
-    if (!pinInput) return;
-    if (pinInput.value === ADMIN_PIN) {
-        adminUnlocked = true;
-        renderRafflePlatformView();
-        showToast("Yönetici paneli açıldı");
-    } else {
-        showToast("Hatalı yönetici şifresi");
-    }
-}
-
-function lockRaffleAdmin() {
-    if (isDrawingRaffle) return;
-    adminUnlocked = false;
-    renderRafflePlatformView();
-}
-
-function setRaffleStatus(newStatus) {
-    if (isDrawingRaffle) return;
-    var state = raffleStore[activeRafflePlatform];
-    if (!state) return;
-    state.status = newStatus;
-    saveRaffleStore();
-    renderRafflePlatformView();
-    showToast("Çekiliş durumu güncellendi");
-}
-
-function removeRaffleParticipant(idx) {
-    if (isDrawingRaffle) return;
-    var state = raffleStore[activeRafflePlatform];
-    if (!state) return;
-    state.participants.splice(idx, 1);
-    saveRaffleStore();
-    renderRafflePlatformView();
-}
-
-function drawRaffleWinners() {
-    if (isDrawingRaffle) return;
-
-    var state = raffleStore[activeRafflePlatform];
-    var meta = rafflePlatformMeta[activeRafflePlatform];
-    if (!state || !meta) return;
-
-    if (state.participants.length === 0) {
-        showToast("Kazanan seçmek için önce katılımcı olmalı");
         return;
+    }
+    adminUnlocked = true;
+    renderRafflePlatformView();
+    var updatedStatus = document.getElementById("adminStatus");
+    if (updatedStatus) {
+        updatedStatus.textContent = "Yönetici doğrulandı. İşlem butonları aktif.";
+        updatedStatus.className = "form-notice success";
+        updatedStatus.hidden = false;
+    }
+}
+
+function selectRafflePlatform(platformKey) {
+    if (isDrawingRaffle || !rafflePlatformMeta[platformKey]) return;
+    activeRafflePlatform = platformKey;
+    currentParticipants = [];
+    lastWinners = [];
+    lastReserves = [];
+    renderRafflePlatformView();
+    if (typeof window.subscribeFirestorePlatform === "function") {
+        window.subscribeFirestorePlatform(platformKey);
+    }
+}
+
+function handleFirestoreRaffleSubmit(e) {
+    e.preventDefault();
+    if (raffleStatusState !== "active") {
+        var formStatus = document.getElementById("formStatus");
+        showNotice(formStatus, "Çekiliş 5000 takipçiye ulaşıldığında başlayacaktır.", "error");
+        return;
+    }
+    if (typeof window.submitFirestoreRaffle === "function") {
+        window.submitFirestoreRaffle();
+    }
+}
+
+function handleFirestoreStartRaffle() {
+    if (!adminUnlocked) return;
+    if (typeof window.setFirestoreRaffleStatus === "function") {
+        window.setFirestoreRaffleStatus("active");
+    }
+}
+
+function handleFirestoreEndRaffle() {
+    if (!adminUnlocked) return;
+    if (typeof window.setFirestoreRaffleStatus === "function") {
+        window.setFirestoreRaffleStatus("ended");
+    }
+}
+
+function handleFirestoreDraw() {
+    if (!adminUnlocked) return;
+    if (typeof window.drawFirestoreRaffle === "function") {
+        window.drawFirestoreRaffle();
+    }
+}
+
+function handleFirestoreClear() {
+    if (!adminUnlocked) return;
+    if (typeof window.clearFirestoreRaffle === "function") {
+        window.clearFirestoreRaffle();
+    }
+}
+
+function runAnimatedWinnerDraw(pool, prizes, onComplete) {
+    if (isDrawingRaffle || !pool.length) return;
+
+    var shuffled = pool.slice();
+    for (var i = shuffled.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = tmp;
+    }
+
+    var mainCount = Math.min(3, shuffled.length);
+    var selectedWinners = [];
+    for (var k = 0; k < mainCount; k++) {
+        selectedWinners.push({
+            rankLabel: (k + 1) + ". KAZANAN",
+            nick: shuffled[k].nick,
+            playerId: shuffled[k].playerId,
+            username: shuffled[k].username,
+            reward: prizes[k] ? prizes[k].reward : ""
+        });
+    }
+
+    var selectedReserves = [];
+    var remaining = shuffled.slice(mainCount);
+    var resCount = Math.min(3, remaining.length);
+    for (var r = 0; r < resCount; r++) {
+        selectedReserves.push({
+            rankLabel: (r + 1) + ". YEDEK",
+            nick: remaining[r].nick,
+            playerId: remaining[r].playerId,
+            username: remaining[r].username
+        });
     }
 
     var stageEl = document.getElementById("raffleAnimationStage");
@@ -3076,31 +3762,12 @@ function drawRaffleWinners() {
     var slot3 = document.getElementById("raffleSlot3");
     var slot2 = document.getElementById("raffleSlot2");
     var slot1 = document.getElementById("raffleSlot1");
-
-    var pool = state.participants.slice();
-    for (var i = pool.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = pool[i];
-        pool[i] = pool[j];
-        pool[j] = tmp;
-    }
-
-    var count = Math.min(3, pool.length);
-    var selected = [];
-    for (var k = 0; k < count; k++) {
-        selected.push({
-            nickname: pool[k].nickname,
-            pubgId: pool[k].pubgId,
-            socialHandle: pool[k].socialHandle,
-            reward: meta.prizes[k].reward
-        });
-    }
+    var resSlot1 = document.getElementById("raffleResSlot1");
+    var resSlot2 = document.getElementById("raffleResSlot2");
+    var resSlot3 = document.getElementById("raffleResSlot3");
 
     if (!stageEl || !statusEl || !reelEl || !slot3 || !slot2 || !slot1) {
-        state.winners = selected;
-        saveRaffleStore();
-        renderRafflePlatformView();
-        showToast("Kazananlar belirlendi");
+        if (typeof onComplete === "function") onComplete(selectedWinners, selectedReserves);
         return;
     }
 
@@ -3108,81 +3775,59 @@ function drawRaffleWinners() {
     stageEl.style.display = "block";
     reelEl.classList.add("spinning");
 
-    [slot3, slot2, slot1].forEach(function (el) {
+    [slot3, slot2, slot1, resSlot1, resSlot2, resSlot3].forEach(function (el) {
+        if (!el) return;
         el.classList.remove("revealed");
         el.querySelector(".raffle-slot-nick").textContent = "Seçiliyor...";
         el.querySelector(".raffle-slot-meta").textContent = "-";
     });
 
-    var revealOrder = [];
-    if (selected[2]) revealOrder.push({ rankIdx: 2, slotEl: slot3, rankText: "3. KAZANAN" });
-    if (selected[1]) revealOrder.push({ rankIdx: 1, slotEl: slot2, rankText: "2. KAZANAN" });
-    if (selected[0]) revealOrder.push({ rankIdx: 0, slotEl: slot1, rankText: "1. KAZANAN" });
+    var revealQueue = [];
+    if (selectedWinners[2]) revealQueue.push({ item: selectedWinners[2], slotEl: slot3, rankText: "3. KAZANAN", hasReward: true });
+    if (selectedWinners[1]) revealQueue.push({ item: selectedWinners[1], slotEl: slot2, rankText: "2. KAZANAN", hasReward: true });
+    if (selectedWinners[0]) revealQueue.push({ item: selectedWinners[0], slotEl: slot1, rankText: "1. KAZANAN", hasReward: true });
+    if (selectedReserves[0] && resSlot1) revealQueue.push({ item: selectedReserves[0], slotEl: resSlot1, rankText: "1. YEDEK", hasReward: false });
+    if (selectedReserves[1] && resSlot2) revealQueue.push({ item: selectedReserves[1], slotEl: resSlot2, rankText: "2. YEDEK", hasReward: false });
+    if (selectedReserves[2] && resSlot3) revealQueue.push({ item: selectedReserves[2], slotEl: resSlot3, rankText: "3. YEDEK", hasReward: false });
 
     var stepIndex = 0;
 
-    function revealNextWinner() {
-        if (stepIndex >= revealOrder.length) {
+    function revealNextStep() {
+        if (stepIndex >= revealQueue.length) {
             reelEl.classList.remove("spinning");
-            statusEl.textContent = "TÜM KAZANANLAR BELİRLENDİ!";
-            reelEl.textContent = "1. " + selected[0].nickname;
-            state.winners = selected;
-            saveRaffleStore();
+            statusEl.textContent = "1/2/3 VE YEDEKLER BELİRLENDİ!";
+            reelEl.textContent = "1. KAZANAN: " + selectedWinners[0].nick;
             isDrawingRaffle = false;
-            showToast("1., 2. ve 3. kazananlar animasyonla belirlendi");
-            setTimeout(function () {
-                renderRafflePlatformView();
-            }, 900);
+            if (typeof onComplete === "function") onComplete(selectedWinners, selectedReserves);
             return;
         }
 
-        var current = revealOrder[stepIndex];
-        var winnerObj = selected[current.rankIdx];
+        var current = revealQueue[stepIndex];
+        var personObj = current.item;
         statusEl.textContent = current.rankText + " SEÇİLİYOR...";
 
         var ticks = 0;
-        var maxTicks = 14;
+        var maxTicks = 12;
         var intervalId = setInterval(function () {
-            var candidate = state.participants[Math.floor(Math.random() * state.participants.length)];
-            reelEl.textContent = candidate.nickname + " · ID: " + candidate.pubgId;
+            var candidate = pool[Math.floor(Math.random() * pool.length)];
+            reelEl.textContent = (candidate.nick || "-") + " · ID: " + (candidate.playerId || "-");
             ticks++;
 
             if (ticks >= maxTicks) {
                 clearInterval(intervalId);
-                reelEl.textContent = current.rankText + ": " + winnerObj.nickname + " (" + winnerObj.reward + ")";
+                var rewardSuffix = (current.hasReward && personObj.reward) ? " (" + personObj.reward + ")" : "";
+                reelEl.textContent = current.rankText + ": " + personObj.nick + rewardSuffix;
                 current.slotEl.classList.add("revealed");
-                current.slotEl.querySelector(".raffle-slot-nick").textContent = winnerObj.nickname;
-                current.slotEl.querySelector(".raffle-slot-meta").textContent = "ID: " + winnerObj.pubgId + " · " + winnerObj.reward;
+                current.slotEl.querySelector(".raffle-slot-nick").textContent = personObj.nick;
+                current.slotEl.querySelector(".raffle-slot-meta").textContent = "ID: " + personObj.playerId + (rewardSuffix ? " · " + personObj.reward : "");
 
                 stepIndex++;
-                setTimeout(revealNextWinner, 700);
+                setTimeout(revealNextStep, 550);
             }
-        }, 75);
+        }, 65);
     }
 
-    revealNextWinner();
-}
-
-function finishRaffleRound() {
-    if (isDrawingRaffle) return;
-    var state = raffleStore[activeRafflePlatform];
-    var meta = rafflePlatformMeta[activeRafflePlatform];
-    if (!state || !meta) return;
-
-    state.status = "ended";
-    if (state.winners.length > 0) {
-        var names = [];
-        for (var i = 0; i < state.winners.length; i++) {
-            names.push((i + 1) + ". " + state.winners[i].nickname + " (" + state.winners[i].pubgId + ")");
-        }
-        state.history.unshift({
-            title: meta.name + " 5.000 Takipçi Çekilişi",
-            summary: names.join(" · ")
-        });
-    }
-    saveRaffleStore();
-    renderRafflePlatformView();
-    showToast("Çekiliş bitirildi ve geçmişe eklendi");
+    revealNextStep();
 }
 
 function openTab(tabId) {
@@ -3277,7 +3922,7 @@ function showToast(text) {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
         toast.classList.remove("visible");
-    }, 1800);
+    }, 2200);
 }
 
 function fallbackCopy(text, callback) {
@@ -3720,6 +4365,7 @@ function normalizeNickname(value) {
 
 (function init() {
     renderScheduleCards();
+    renderPastTournamentsCards();
     renderRafflePlatformView();
 
     var closePlayerModalBtn = document.getElementById("closePlayerModalBtn");
@@ -3863,6 +4509,241 @@ function normalizeNickname(value) {
     setApplyMode("player", "");
     updateReadySponsorText();
 })();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    query,
+    where,
+    onSnapshot,
+    orderBy,
+    serverTimestamp,
+    deleteDoc,
+    doc,
+    setDoc
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCt4iWFm8tL_cL0ChCq_2zjqMaEbB-sfFM",
+    authDomain: "glasgow-esports-cekilis.firebaseapp.com",
+    projectId: "glasgow-esports-cekilis",
+    storageBucket: "glasgow-esports-cekilis.firebasestorage.app",
+    messagingSenderId: "280254473472",
+    appId: "1:280254473472:web:4e5e5b12fe2a42f8ab7fe5",
+    measurementId: "G-RM1L7JE2JM"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let unsubscribeCurrent = null;
+let unsubscribeState = null;
+
+function setNoticeEl(el, msg, type = "") {
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "form-notice" + (type ? " " + type : "");
+    el.hidden = !msg;
+}
+
+window.subscribeFirestorePlatform = function (platformKey) {
+    if (unsubscribeCurrent) {
+        unsubscribeCurrent();
+        unsubscribeCurrent = null;
+    }
+    if (unsubscribeState) {
+        unsubscribeState();
+        unsubscribeState = null;
+    }
+
+    const meta = rafflePlatformMeta[platformKey];
+    if (!meta) return;
+
+    const stateDocRef = doc(db, "cekilis_durum", platformKey);
+    unsubscribeState = onSnapshot(
+        stateDocRef,
+        (docSnap) => {
+            if (docSnap.exists() && docSnap.data().status) {
+                raffleStatusState = docSnap.data().status;
+            } else {
+                raffleStatusState = "waiting";
+            }
+            renderRafflePlatformView();
+        },
+        () => {
+            raffleStatusState = "waiting";
+        }
+    );
+
+    const ref = collection(db, meta.collection);
+    const qOrdered = query(ref, orderBy("createdAt", "asc"));
+
+    unsubscribeCurrent = onSnapshot(
+        qOrdered,
+        (snapshot) => {
+            currentParticipants = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderRafflePlatformView();
+        },
+        (error) => {
+            console.error(error);
+            const formStatus = document.getElementById("formStatus");
+            setNoticeEl(formStatus, "Liste okunurken hata oluştu: " + error.message, "error");
+        }
+    );
+};
+
+window.setFirestoreRaffleStatus = async function (newStatus) {
+    if (!adminUnlocked) return;
+    const meta = rafflePlatformMeta[activeRafflePlatform];
+    const adminStatus = document.getElementById("adminStatus");
+
+    try {
+        const stateDocRef = doc(db, "cekilis_durum", activeRafflePlatform);
+        await setDoc(stateDocRef, {
+            platform: activeRafflePlatform,
+            status: newStatus,
+            updatedAt: serverTimestamp()
+        });
+        raffleStatusState = newStatus;
+        renderRafflePlatformView();
+        const updatedStatus = document.getElementById("adminStatus");
+        const msg = newStatus === "active"
+            ? `${meta.name} çekilişi BAŞLATILDI! Başvurular açıldı.`
+            : `${meta.name} çekilişi BİTİRİLDİ! Başvurular kapatıldı.`;
+        setNoticeEl(updatedStatus, msg, "success");
+    } catch (error) {
+        console.error(error);
+        setNoticeEl(adminStatus, "Durum güncellenemedi: " + error.message, "error");
+    }
+};
+
+window.submitFirestoreRaffle = async function () {
+    const nickInput = document.getElementById("nick");
+    const playerIdInput = document.getElementById("playerId");
+    const usernameInput = document.getElementById("username");
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    if (raffleStatusState !== "active") {
+        setNoticeEl(formStatus, "Çekiliş 5000 takipçiye ulaşıldığında başlayacaktır.", "error");
+        return;
+    }
+
+    const nick = nickInput ? nickInput.value.trim() : "";
+    const playerId = playerIdInput ? playerIdInput.value.trim() : "";
+    const username = usernameInput ? usernameInput.value.trim() : "";
+    const usernameLower = username.toLowerCase();
+    const meta = rafflePlatformMeta[activeRafflePlatform];
+    const label = meta.name;
+
+    if (!nick || !playerId || !username) {
+        setNoticeEl(formStatus, "Lütfen Nick, PUBG Mobile ID ve Kullanıcı Adı alanlarını doldur.", "error");
+        return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    setNoticeEl(formStatus, `${label} için kontrol ediliyor ve kaydediliyor...`);
+
+    try {
+        const ref = collection(db, meta.collection);
+        const idQuery = query(ref, where("playerId", "==", playerId));
+        const userQuery = query(ref, where("usernameLower", "==", usernameLower));
+
+        const [idSnap, userSnap] = await Promise.all([getDocs(idQuery), getDocs(userQuery)]);
+
+        if (!idSnap.empty) {
+            setNoticeEl(formStatus, `Bu PUBG Mobile ID ile ${label} çekilişine zaten başvuru yapılmış!`, "error");
+            return;
+        }
+        if (!userSnap.empty) {
+            setNoticeEl(formStatus, `Bu Kullanıcı Adı ile ${label} çekilişine zaten başvuru yapılmış!`, "error");
+            return;
+        }
+
+        await addDoc(ref, {
+            platform: activeRafflePlatform,
+            nick,
+            playerId,
+            username,
+            usernameLower,
+            createdAt: serverTimestamp()
+        });
+
+        if (nickInput) nickInput.value = "";
+        if (playerIdInput) playerIdInput.value = "";
+        if (usernameInput) usernameInput.value = "";
+        setNoticeEl(formStatus, `${label} başvurusu başarıyla kaydedildi!`, "success");
+    } catch (error) {
+        console.error(error);
+        setNoticeEl(formStatus, "Kayıt sırasında hata oluştu: " + error.message, "error");
+    } finally {
+        if (submitBtn) submitBtn.disabled = false;
+    }
+};
+
+window.drawFirestoreRaffle = function () {
+    if (!adminUnlocked) return;
+    const meta = rafflePlatformMeta[activeRafflePlatform];
+    const adminStatus = document.getElementById("adminStatus");
+
+    if (!currentParticipants.length) {
+        setNoticeEl(adminStatus, `${meta.name} için çekiliş yapılacak katılımcı bulunmuyor.`, "error");
+        return;
+    }
+
+    runAnimatedWinnerDraw(currentParticipants, meta.prizes, (selectedWinners, selectedReserves) => {
+        lastWinners = selectedWinners;
+        lastReserves = selectedReserves;
+        renderRafflePlatformView();
+        const updatedStatus = document.getElementById("adminStatus");
+        setNoticeEl(updatedStatus, `${meta.name} için 1/2/3 asıl ve yedek kazananlar belirlendi!`, "success");
+    });
+};
+
+window.clearFirestoreRaffle = async function () {
+    if (!adminUnlocked) return;
+    const meta = rafflePlatformMeta[activeRafflePlatform];
+    const adminStatus = document.getElementById("adminStatus");
+    const clearBtn = document.getElementById("clearBtn");
+
+    const confirmed = confirm(`${meta.name} çekiliş listesi ve kazananlar sıfırlanıp başlangıç durumuna döndürülecek. Emin misin?`);
+    if (!confirmed) return;
+
+    if (clearBtn) clearBtn.disabled = true;
+    setNoticeEl(adminStatus, `${meta.name} çekilişi temizleniyor...`);
+
+    try {
+        const ref = collection(db, meta.collection);
+        const snap = await getDocs(ref);
+        await Promise.all(snap.docs.map((d) => deleteDoc(doc(db, meta.collection, d.id))));
+
+        const stateDocRef = doc(db, "cekilis_durum", activeRafflePlatform);
+        await setDoc(stateDocRef, {
+            platform: activeRafflePlatform,
+            status: "waiting",
+            updatedAt: serverTimestamp()
+        });
+
+        raffleStatusState = "waiting";
+        lastWinners = [];
+        lastReserves = [];
+        renderRafflePlatformView();
+        const updatedStatus = document.getElementById("adminStatus");
+        setNoticeEl(updatedStatus, `${meta.name} çekilişi temizlendi ve 5000 takipçi bekleme durumuna alındı.`, "success");
+    } catch (error) {
+        console.error(error);
+        setNoticeEl(adminStatus, "Temizleme hatası: " + error.message, "error");
+    } finally {
+        if (clearBtn) clearBtn.disabled = false;
+    }
+};
+
+window.subscribeFirestorePlatform(activeRafflePlatform);
 </script>
 
 </body>
